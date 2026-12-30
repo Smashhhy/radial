@@ -114,6 +114,7 @@ td.x{color:var(--lost);font-weight:700}
 #menu div button.on{background:var(--amber);color:#2b1a00}
 #menu>button{position:absolute;right:100px;top:70px;height:84px;padding:0 40px;border-radius:42px;background:var(--panel);font-size:30px;font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#arm.hero .nv.main{stroke-dashoffset:0}}
+#menu div button{padding-top:0!important;padding-bottom:0!important;height:98px!important;min-height:0!important}#menu>div{gap:14px 40px!important}
 </style>
 </head>
 <body>
@@ -124,7 +125,8 @@ td.x{color:var(--lost);font-weight:700}
 <section class="slide" data-t="Title">
   <h1 class="abs" style="left:100px;top:270px;width:1000px;font-size:160px;line-height:.98;font-weight:800;letter-spacing:-.03em">Radial nerve injury</h1>
   <p class="abs" style="left:106px;top:620px;width:820px;font-size:44px">Site of injury, clinical features and classification</p>
-  <p class="abs soft" style="left:106px;top:770px;font-size:34px">Orthopaedics seminar</p>
+  <p class="abs" style="left:106px;top:784px;font-size:40px;font-weight:600">Rehan</p>
+  <p class="abs soft" style="left:106px;top:842px;font-size:34px">HSC22MB0094 &nbsp;|&nbsp; Orthopaedics seminar</p>
 </section>
 
 <!-- 2 BRANCHES -->
@@ -253,6 +255,12 @@ td.x{color:var(--lost);font-weight:700}
   <p class="abs soft" style="left:100px;top:838px;width:1720px;font-size:24px;line-height:1.4">References: Maheshwari J, Mhaskar VA. Essential Orthopaedics, 7th ed, chapter 10, pp. 63–66. Sunderland grades: Hand Clin 2013;29(3):317–330. Causes by level: AAPM&amp;R PM&amp;R KnowledgeNow, radial neuropathy.</p>
 </section>
 
+<section class="slide" data-t="Thank you">
+  <h2 class="abs" style="left:100px;top:360px;width:1000px;font-size:180px;line-height:1;font-weight:800;letter-spacing:-.03em">Thank you</h2>
+  <p class="abs" style="left:106px;top:600px;font-size:46px;font-weight:600">Rehan</p>
+  <p class="abs soft" style="left:106px;top:668px;font-size:38px">HSC22MB0094</p>
+</section>
+
 <div id="nav"><button id="prev" aria-label="Previous slide"><svg viewBox="0 0 34 34"><path d="M21 6L10 17l11 11"/></svg></button><button id="next" aria-label="Next slide"><svg viewBox="0 0 34 34"><path d="M13 6l11 11-11 11"/></svg></button><button id="cnt" aria-label="All slides"></button><button id="full" aria-label="Full screen"><svg viewBox="0 0 34 34"><path d="M5 12V5h7M22 5h7v7M29 22v7h-7M12 29H5v-7"/></svg></button></div>
 <div id="menu"><h2 style="position:static">All slides</h2><button id="close">Close</button><div></div></div>
 </div>
@@ -348,7 +356,7 @@ function setSun(g){all('#sunTabs button').forEach(function(b){b.className=+b.get
 $('sum').innerHTML=[['Site decides the features','The higher the lesion, the more muscles and skin are lost.'],['Very high: axilla','Triceps is paralysed too, and the triceps reflex is lost.'],['High: radial groove','Wrist drop with triceps spared; first web space is numb.'],['Low: around the elbow','Finger and thumb drop; the wrist still extends.'],['Seddon: three types','Block, broken axons, or a divided nerve that needs repair.'],['Sunderland: five grades','Damage passes outward, one layer at a time.']].map(function(r){return '<div style="display:flex;height:98px;align-items:center;border-bottom:2px solid var(--line)"><h3 style="width:660px;font-size:42px;font-weight:700" class="am">'+r[0]+'</h3><p style="font-size:38px">'+r[1]+'</p></div>'}).join('');
 
 /* === DECK === */
-var sl=all('.slide'),n=0,armOn={0:'show hero',1:'show',2:'show',3:'show sites',8:'show sens'};
+var sl=all('.slide'),n=0,armOn={0:'show hero',1:'show',2:'show',3:'show sites',8:'show sens',13:'show hero'};
 function go(i){n=Math.max(0,Math.min(sl.length-1,i));
  sl.forEach(function(s,k){s.classList[k===n?'add':'remove']('active')});
  $('arm').className=armOn[n]||'';nerve(n===3?S[site].dead:'');
