@@ -113,8 +113,88 @@ td.x{color:var(--lost);font-weight:700}
 #menu div button{text-align:left;height:112px;border-radius:18px;background:var(--panel);padding:0 36px;font-size:36px;font-weight:700}
 #menu div button.on{background:var(--amber);color:#2b1a00}
 #menu>button{position:absolute;right:100px;top:70px;height:84px;padding:0 40px;border-radius:42px;background:var(--panel);font-size:30px;font-weight:700}
+/* === V4: MOTION AND TAP DETAIL === */
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.slide.active>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) backwards}
+.slide.active>*:nth-child(2){animation-delay:.1s}.slide.active>*:nth-child(3){animation-delay:.2s}.slide.active>*:nth-child(n+4){animation-delay:.3s}
+@keyframes run{from{stroke-dashoffset:var(--s)}to{stroke-dashoffset:var(--e)}}
+#pulse{fill:none;stroke:#fffbe9;stroke-width:9;stroke-linecap:round;opacity:0}
+#pulse.on{opacity:1;animation:run 2s linear infinite}
+#arm{transition:transform .9s cubic-bezier(.3,.8,.2,1),opacity .3s}
+@keyframes ring{0%{stroke-width:5;stroke-opacity:1}60%,100%{stroke-width:52;stroke-opacity:0}}
+.hot circle.q{fill:none;stroke:var(--lost);stroke-width:0;stroke-opacity:0}
+.hot.on circle.q{animation:ring 1.8s ease-out infinite}
+/* accordion */
+.acc{position:absolute;left:100px;top:206px}
+.acc button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;width:100%;text-align:left;border-radius:20px;background:var(--panel);margin-bottom:16px;padding:0 34px;overflow:hidden;height:96px;transition:height .4s cubic-bezier(.2,.8,.2,1),background .3s}
+.acc b{display:block;flex:none;line-height:96px;font-family:"RH Display",Roboto,sans-serif;font-size:38px;font-weight:700}
+.acc span{display:block;font-size:34px;line-height:1.35;margin-top:-10px;opacity:0;transition:opacity .3s}
+.acc .on{background:#13615b}.acc .on b{color:var(--amber)}.acc .on span{opacity:1;transition-delay:.15s}
+.nv.pick{stroke:#fff;stroke-width:14;opacity:1!important}#arm.pick .nv{opacity:.4}
+/* why the nerve is hurt here */
+.ev{opacity:0;transition:opacity .3s}
+#arm.why .bone{opacity:.42}
+#arm.e0 .ev0,#arm.e1 .ev1,#arm.e2 .ev2,#arm.e3 .ev3{opacity:1}
+#arm.e1 .hum,#arm.e2 .hum{opacity:0}
+@keyframes push{0%,15%{transform:translateY(60px)}55%,75%{transform:translateY(0)}100%{transform:translateY(60px)}}
+@keyframes snap1{0%,20%{transform:none}34%,75%{transform:translate(26px,10px) rotate(2deg)}100%{transform:none}}
+@keyframes snap2{0%,20%{transform:none}34%,75%{transform:translate(24px,-8px) rotate(2deg)}100%{transform:none}}
+@keyframes sq{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.72)}}
+#arm.e0 .cr{animation:push 2.6s ease-in-out infinite}
+#arm.e1 .lo1{animation:snap1 2.8s ease-in-out infinite}
+#arm.e2 .lo2{animation:snap2 2.8s ease-in-out infinite}
+#arm.e3 .sup{animation:sq 2.2s ease-in-out infinite;transform-origin:340px 690px}
+/* action buttons */
+.act{position:absolute;height:84px;padding:0 38px;border-radius:42px;background:var(--amber);color:#2b1a00;font-family:"RH Display",Roboto,sans-serif;font-size:32px;font-weight:700;z-index:6}
+.act:active,.tabs button:active,.acc button:active{filter:brightness(1.15)}
+/* hand attempts */
+@keyframes wdw{0%,100%{transform:rotate(62deg)}30%,42%,54%{transform:rotate(48deg)}36%,48%{transform:rotate(53deg)}}
+@keyframes fdw{0%,100%{transform:rotate(-16deg)}30%,65%{transform:rotate(-36deg)}}
+@keyframes fdm{0%,100%{transform:rotate(64deg)}30%,42%,54%{transform:rotate(56deg)}36%,48%{transform:rotate(60deg)}}
+@keyframes ipx{0%,100%{transform:rotate(0)}30%,45%{transform:rotate(72deg)}}
+.wd.try .w{animation:wdw 1.9s ease-in-out}.fd.try .w{animation:fdw 1.9s ease-in-out}.fd.try .m,.fd.mcp .m{animation:fdm 1.9s ease-in-out}
+.fd.ip .p{animation:ipx 1.9s ease-in-out}.loop.try .w{animation-iteration-count:infinite;animation-duration:2.6s}
+#defHand{cursor:grab;touch-action:none}
+/* features */
+.pts{position:absolute;left:100px;top:360px;width:800px}
+.pts p{font-size:42px;font-weight:500;line-height:1.3;padding:30px 0;border-bottom:2px solid var(--line);animation:rise .45s backwards}
+.pts p:nth-child(2){animation-delay:.12s}.pts p:nth-child(3){animation-delay:.24s}
+.vis{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .3s}.vis.on{opacity:1;visibility:visible}.vis.on button{pointer-events:auto}
+@keyframes ham{0%,22%,100%{transform:rotate(-58deg)}32%,37%{transform:rotate(0)}50%{transform:rotate(-58deg)}}
+@keyframes jerk{0%,36%,100%{transform:rotate(0)}44%{transform:rotate(-34deg)}56%{transform:rotate(9deg)}66%{transform:rotate(-3deg)}74%{transform:rotate(0)}}
+#rfx .ham{animation:ham 2.4s ease-in infinite;transform-origin:720px 60px}
+#rfx .fore{transform-origin:520px 270px}#rfx.yes .fore{animation:jerk 2.4s ease-out infinite}
+/* tables */
+thead th button{height:78px;width:100%;margin-left:-26px;padding:0 26px;text-align:left;border-radius:16px;background:var(--panel);color:var(--amber);font-family:"RH Display",Roboto,sans-serif;font-size:36px;font-weight:700}
+td,thead th{transition:opacity .3s,background .3s}
+table.f1 td:not(:nth-child(2)),table.f2 td:not(:nth-child(3)),table.f3 td:not(:nth-child(4)){opacity:.2}
+table.f1 td:nth-child(2),table.f2 td:nth-child(3),table.f3 td:nth-child(4){background:var(--panel)}
+table.f1 thead th:nth-child(2) button,table.f2 thead th:nth-child(3) button,table.f3 thead th:nth-child(4) button{background:var(--amber);color:#2b1a00}
+.slide.active tbody tr{animation:rise .45s backwards}
+.slide.active tbody tr:nth-child(2){animation-delay:.08s}.slide.active tbody tr:nth-child(3){animation-delay:.16s}.slide.active tbody tr:nth-child(4){animation-delay:.24s}.slide.active tbody tr:nth-child(5){animation-delay:.32s}.slide.active tbody tr:nth-child(6){animation-delay:.4s}
+/* sensory */
+#arm.sens{z-index:2}#arm.sens .patch{pointer-events:auto;cursor:pointer}
+#arm.one .patch{opacity:.14}#arm.one .patch.sel{opacity:.85;animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{opacity:.5}}
+/* nerve signal, regrowth, repair */
+.ng .pl,.ng .pf{stroke:#fff;stroke-width:13;stroke-linecap:round;fill:none;animation:run 2.1s linear infinite}
+.ng .pf{opacity:0}
+.ng .rg{fill:none;stroke:#ffb52e;stroke-width:11;opacity:0;transition:none}
+.ng .st{fill:none;stroke:#f1f8f3;stroke-width:7;stroke-linecap:round;opacity:0}
+.ng.rec .pl{opacity:0}.ng.rec .pf{opacity:1;transition:opacity .4s 3s}
+.ng.g1.rec .pf{transition-delay:.7s}.ng.g1.rec .blk{opacity:0}.ng.rec .mid .my{opacity:1}
+.ng.b-ax.rec .rg{opacity:1;stroke-dashoffset:0!important;transition:stroke-dashoffset 2.8s .4s linear}
+.ng.b-ax.rec .mid .my{opacity:.12}
+.ng.rec .mid .e1,.ng.rec .mid .e2,.ng.rec .mid .e3{opacity:1}
+.ng.b-ep.rec .L,.ng.b-ep.rec .R{transform:none}.ng.b-ep.rec .neu{opacity:0}.ng.b-ep.rec .st{opacity:1;transition-delay:.4s}
+.ng.b-ep.rec .rg3{opacity:0}.ng.b-ep.rec .pf3{opacity:0}
+/* summary links */
+#sum button{display:flex;width:100%;height:112px;align-items:center;text-align:left;border-radius:20px;background:var(--panel);margin-bottom:16px;padding:0 36px;animation:rise .45s backwards}
+#sum b{width:600px;font-size:40px;font-weight:700;color:var(--amber);font-family:"RH Display",Roboto,sans-serif}#sum span{flex:1;font-size:36px}
+#sum svg{width:34px;height:34px;fill:none;stroke:var(--soft);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#arm.hero .nv.main{stroke-dashoffset:0}}
 #menu div button{padding-top:0!important;padding-bottom:0!important;height:98px!important;min-height:0!important}#menu>div{gap:14px 40px!important}
+.acc i{font-style:normal}#arm.hero #pulse{animation-delay:2.4s;}
 </style>
 </head>
 <body>
@@ -132,23 +212,13 @@ td.x{color:var(--lost);font-weight:700}
 <!-- 2 BRANCHES -->
 <section class="slide" data-t="Muscles supplied at each level">
   <h2>Muscles supplied at each level</h2>
-  <div class="lv sm" style="top:196px"><h3>Before the radial groove</h3><p>Triceps, long and medial heads: extend the elbow</p></div>
-  <div class="lv sm" style="top:316px"><h3>In the radial groove</h3><p>Triceps, lateral head; anconeus: extend the elbow</p></div>
-  <div class="lv sm" style="top:436px"><h3>Below the groove, above the elbow</h3><p>Brachioradialis: flexes the midprone elbow<br>Extensor carpi radialis longus: extends the wrist</p></div>
-  <div class="lv sm" style="top:602px"><h3>Deep branch, before the supinator</h3><p>Extensor carpi radialis brevis: extends the wrist<br>Supinator: turns the palm up</p></div>
-  <div class="lv sm" style="top:768px"><h3>After the supinator: posterior interosseous nerve</h3><p>Extensor digitorum, extensor carpi ulnaris, extensors of the thumb<br>and index finger, abductor pollicis longus</p></div>
-  <svg class="abs" style="left:0;top:0" width="1920" height="1080"><g class="lead">
-    <path d="M560 218H1440L1540 206"/><path d="M500 338H1500L1612 318"/><path d="M730 458H1560L1668 440"/><path d="M700 624H1540L1662 570"/><path d="M960 790H1500L1630 700"/></g></svg>
+  <div class="acc" id="lvl" style="width:1060px"></div>
 </section>
 
 <!-- 3 WHY HERE -->
 <section class="slide" data-t="Why the nerve is injured here">
   <h2>Why the nerve is injured here</h2>
-  <div class="lv sm" style="top:200px"><h3>Axilla: exposed to pressure</h3><p>A crutch that is too long presses the nerve against the humerus.<br>It is also stretched when the shoulder dislocates.</p></div>
-  <div class="lv sm" style="top:384px"><h3>Radial groove: lies close to bone</h3><p>A shaft fracture can bruise, stretch, trap or cut the nerve.<br>Pressure during deep sleep squeezes it against the bone.</p></div>
-  <div class="lv sm" style="top:568px"><h3>Lateral intermuscular septum: tethered</h3><p>The nerve is fixed where it pierces the septum and cannot slide away.<br>It is at risk in a distal-third spiral fracture (Holstein–Lewis).</p></div>
-  <div class="lv sm" style="top:752px"><h3>Supinator: confined space</h3><p>The deep branch passes under the fibrous edge of the muscle.<br>It can be compressed there, or injured in radial head surgery.</p></div>
-  <svg class="abs" style="left:0;top:0" width="1920" height="1080"><g class="lead"><path d="M600 222H1430L1538 200"/><path d="M700 406H1500L1610 322"/><path d="M790 590H1540L1668 412"/><path d="M600 774H1530L1656 586"/></g></svg>
+  <div class="acc" id="why" style="width:800px"></div>
 </section>
 
 <!-- 4 SITES -->
@@ -156,35 +226,35 @@ td.x{color:var(--lost);font-weight:700}
   <h2>Sites of injury</h2>
   <div class="tabs" id="siteTabs" style="left:100px;top:196px;width:1220px">
     <button data-s="v">Very high<small>Axilla</small></button><button data-s="h">High<small>Radial groove</small></button><button data-s="l">Low<small>Around the elbow</small></button></div>
-  <div class="abs hd" id="siteHand" style="left:0;top:330px;width:600px;height:450px"></div>
+  <button class="act" id="tryS" style="left:100px;top:326px;height:76px">Try to extend</button>
+  <div class="abs hd" id="siteHand" style="left:0;top:350px;width:600px;height:450px"></div>
   <p class="abs big" id="siteDef" style="left:100px;top:790px;width:600px;font-size:44px;font-weight:800"></p>
   <div class="rows" id="siteRows"></div>
-  <p class="abs" id="siteCause" style="left:760px;top:862px;width:580px;font-size:29px;line-height:1.35"></p>
-  <p class="abs" id="siteSens" style="left:100px;top:852px;width:600px;font-size:29px;line-height:1.35"></p>
+  <p class="abs" id="siteCause" style="left:760px;top:862px;width:580px;font-size:34px;line-height:1.35"></p>
+  <p class="abs" id="siteSens" style="left:100px;top:852px;width:640px;font-size:34px;line-height:1.35"></p>
 </section>
 
 <!-- 5 CLINICAL FEATURES -->
 <section class="slide" data-t="Clinical features">
   <h2>Clinical features</h2>
-  <div class="cols">
-    <div><h3>Motor</h3><ul><li>Cannot extend the wrist, fingers (at the knuckles) or thumb</li><li>Supination is weak, but biceps still supinates the flexed elbow</li><li>Grip is weak because the wrist cannot be held extended</li><li>Elbow extension is lost only in a very high palsy</li></ul></div>
-    <div><h3>Sensory</h3><ul><li>Numbness or tingling over the dorsal first web space</li><li>Back of the forearm may be affected in a high palsy</li><li>Back of the arm is affected in a very high palsy</li><li>Skin sensation is normal if only the deep branch is injured</li></ul></div>
-    <div><h3>Other signs</h3><ul><li>Very high: triceps and brachioradialis reflexes are both lost</li><li>High: triceps reflex stays, brachioradialis reflex is lost</li><li>Wasting of the back of the forearm develops over weeks</li><li>Wrist stiffness in flexion if the hand is left unsupported</li></ul></div>
-  </div>
+  <div class="tabs" id="cfTabs" style="left:100px;top:196px;width:1000px"><button data-c="0">Motor</button><button data-c="1">Sensation</button><button data-c="2">Reflexes</button></div>
+  <div class="pts" id="cfP"></div>
+  <div class="vis" id="cf0"><div class="abs hd wd try loop" id="cfHand" style="overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%);left:960px;top:240px;width:960px;height:720px"></div></div>
+  <div class="vis" id="cf2"><svg id="rfx" class="abs" style="left:1000px;top:330px" width="860" height="700" viewBox="0 0 860 700"><g stroke-linecap="round" fill="none"><g class="fore"><path stroke="#2f8178" stroke-width="112" d="M520 270V560"/><path stroke="#2f8178" stroke-width="70" d="M520 560V640"/><path stroke="#155a55" stroke-width="102" d="M520 270V560"/><path stroke="#155a55" stroke-width="60" d="M520 560V640"/></g><path stroke="#2f8178" stroke-width="142" d="M20 270H512"/><path stroke="#155a55" stroke-width="132" d="M20 270H516"/><path stroke="#ff7d68" stroke-width="34" opacity=".8" d="M70 232C200 204 330 212 400 226"/><path stroke="#f1f8f3" stroke-width="12" opacity=".8" d="M400 226L500 226"/><g class="ham"><path stroke="#b4d3cc" stroke-width="16" d="M720 60L462 150"/><path stroke="#ffb52e" stroke-width="46" d="M450 128L464 172"/></g></g></svg>
+    <div class="tabs" id="rfT" style="left:1300px;top:196px;width:520px"><button data-r="v">Very high</button><button data-r="h">High</button></div><p class="abs" id="rfR" style="left:1060px;top:780px;width:380px;font-size:40px;font-weight:700"></p></div>
 </section>
 
 <!-- 6 COMPARISON -->
 <section class="slide" data-t="Comparing the three levels">
   <h2>Comparing the three levels</h2>
-  <table style="left:100px;top:182px;width:1720px"><colgroup><col style="width:25%"><col><col><col></colgroup>
-  <thead><tr><th></th><th>Very high</th><th>High</th><th>Low</th></tr></thead>
+  <table class="ft" style="left:100px;top:206px;width:1720px"><colgroup><col style="width:25%"><col><col><col></colgroup>
+  <thead><tr><th></th><th><button>Very high</button></th><th><button>High</button></th><th><button>Low</button></th></tr></thead>
   <tbody>
   <tr><th>Site</th><td>Axilla</td><td>Radial groove</td><td>Around the elbow</td></tr>
   <tr><th>Elbow extension</th><td class="x">Lost</td><td>Spared</td><td>Spared</td></tr>
-  <tr><th>Wrist extension</th><td class="x">Lost</td><td class="x">Lost</td><td>Spared, drifts radially</td></tr>
-  <tr><th>Brachioradialis</th><td class="x">Lost</td><td class="x">Lost</td><td>Spared</td></tr>
-  <tr><th>Finger and thumb extension</th><td class="x">Lost</td><td class="x">Lost</td><td class="x">Lost</td></tr>
-  <tr><th>Sensory loss</th><td>Back of arm, forearm and hand</td><td>Mainly the first web space</td><td>Usually none</td></tr>
+  <tr><th>Wrist extension</th><td class="x">Lost</td><td class="x">Lost</td><td>Spared</td></tr>
+  <tr><th>Finger extension</th><td class="x">Lost</td><td class="x">Lost</td><td class="x">Lost</td></tr>
+  <tr><th>Sensory loss</th><td>Arm, forearm and hand</td><td>First web space</td><td>Usually none</td></tr>
   <tr><th>Deformity</th><td>Wrist drop, weak elbow</td><td>Wrist drop</td><td>Finger and thumb drop</td></tr>
   </tbody></table>
 </section>
@@ -194,7 +264,8 @@ td.x{color:var(--lost);font-weight:700}
   <h2>Deformities</h2>
   <div class="tabs" id="defTabs" style="left:100px;top:196px;width:1100px"><button data-d="">Normal</button><button data-d="wd">Wrist drop</button><button data-d="fd">Finger drop</button></div>
   <div class="abs hd" id="defHand" style="left:0;top:300px;width:880px;height:660px"></div>
-  <div class="abs" style="left:1090px;top:380px;width:730px"><h3 id="defH" style="font-size:60px;font-weight:800"></h3><div id="defP"></div></div>
+  <p class="abs soft" style="left:1090px;top:780px;width:700px;font-size:34px">Drag the hand up, then let go</p>
+  <div class="abs" style="left:1090px;top:400px;width:730px"><h3 id="defH" style="font-size:60px;font-weight:800"></h3><div id="defP"></div></div>
 </section>
 
 <!-- 6 TRAP -->
@@ -202,18 +273,17 @@ td.x{color:var(--lost);font-weight:700}
   <h2>Finger drop can be missed</h2>
   <div class="abs hd fd" id="trapHand" style="left:0;top:230px;width:1000px;height:750px"></div>
   <svg class="abs" style="left:0;top:0" width="1920" height="1080"><g class="lead"><path id="ld1"/><path id="ld2"/></g></svg>
-  <div class="abs" style="left:1120px;top:230px;width:700px"><h3 class="lo" style="font-size:44px">Metacarpophalangeal joint: cannot extend</h3><p style="margin-top:12px">Extensor digitorum is paralysed.</p></div>
-  <div class="abs" style="left:1120px;top:500px;width:700px"><h3 class="am" style="font-size:44px">Interphalangeal joints: still extend</h3><p style="margin-top:12px">Lumbricals and interossei do this. They are supplied by the median and ulnar nerves.</p></div>
-  <div class="abs" style="left:1120px;top:812px;width:700px"><h3 style="font-size:44px">So look at the knuckles</h3><p style="margin-top:12px">Straight fingertips do not rule out a radial nerve palsy.</p></div>
+  <div class="abs" style="left:1120px;top:230px;width:700px"><h3 class="lo" style="font-size:48px">Knuckles cannot extend</h3><p style="margin:12px 0 22px">Extensor digitorum is paralysed.</p></div>
+  <button class="act" id="tMcp" style="left:1120px;top:366px">Try the knuckles</button>
+  <div class="abs" style="left:1120px;top:530px;width:700px"><h3 class="am" style="font-size:48px">Finger joints still extend</h3><p style="margin:12px 0 22px">Lumbricals and interossei do this.</p></div>
+  <button class="act" id="tIp" style="left:1120px;top:666px">Try the finger joints</button>
+  <h3 class="abs" style="left:1120px;top:850px;width:700px;font-size:48px">So test the knuckles</h3>
 </section>
 
 <!-- 7 SENSORY -->
 <section class="slide" data-t="Sensory loss">
   <h2>Sensory loss</h2>
-  <div class="lv" style="top:240px"><h3>Back of the arm</h3><p>Posterior cutaneous nerve of the arm</p><p class="soft" style="font-size:32px">Given off in the axilla, so it is lost only in a very high lesion</p></div>
-  <div class="lv" style="top:460px"><h3>Back of the forearm</h3><p>Posterior cutaneous nerve of the forearm</p><p class="soft" style="font-size:32px">Given off in the radial groove; loss is variable in a high lesion</p></div>
-  <div class="lv" style="top:680px"><h3>Lateral part of the back of the hand</h3><p>Superficial branch of the radial nerve</p><p class="soft" style="font-size:32px">Most constant at the first web space; spared in a deep branch injury</p><p class="soft" style="font-size:32px">Overlap from neighbouring nerves keeps the numb area small</p></div>
-  <svg class="abs" style="left:0;top:0" width="1920" height="1080"><g class="lead"><path d="M420 262H1450L1590 310"/><path d="M500 482H1450L1590 690"/><path d="M750 702H1430L1650 925"/></g></svg>
+  <div class="acc" id="sen" style="width:860px"></div>
 </section>
 
 <!-- 8 SEDDON -->
@@ -221,21 +291,22 @@ td.x{color:var(--lost);font-weight:700}
   <h2>Seddon’s classification</h2>
   <div class="tabs" id="sedTabs" style="left:100px;top:196px;width:1720px"><button data-g="1">Neurapraxia</button><button data-g="2">Axonotmesis</button><button data-g="5">Neurotmesis</button></div>
   <div class="abs ng" id="sedN" style="left:100px;top:326px;width:1720px;height:380px"></div>
-  <div class="facts" id="sedF" style="top:738px;grid-template-columns:repeat(4,1fr);column-gap:44px"></div>
+  <div class="facts" id="sedF" style="top:750px"></div>
+  <button class="act" id="sedB" style="right:100px;top:938px"></button>
 </section>
 
 <!-- 9 SEDDON TABLE -->
 <section class="slide" data-t="Seddon's types compared">
   <h2>Seddon’s types compared</h2>
-  <table style="left:100px;top:206px;width:1720px"><colgroup><col style="width:19%"><col><col><col></colgroup>
-  <thead><tr><th></th><th>Neurapraxia</th><th>Axonotmesis</th><th>Neurotmesis</th></tr></thead>
+  <table class="ft" style="left:100px;top:206px;width:1720px"><colgroup><col style="width:19%"><col><col><col></colgroup>
+  <thead><tr><th></th><th><button>Neurapraxia</button></th><th><button>Axonotmesis</button></th><th><button>Neurotmesis</button></th></tr></thead>
   <tbody>
-  <tr style="height:106px"><th>Pathology</th><td>Conduction block, anatomy normal</td><td>Axons broken, nerve intact</td><td>Axons and nerve both broken</td></tr>
+  <tr style="height:106px"><th>Pathology</th><td>Conduction block</td><td>Axons broken</td><td>Whole nerve broken</td></tr>
   <tr style="height:106px"><th>Degeneration</th><td>None</td><td>Proximal and distal</td><td>Proximal and distal</td></tr>
-  <tr style="height:106px"><th>Neuroma</th><td>None</td><td>Neuroma in continuity</td><td>End or side neuroma</td></tr>
+  <tr style="height:106px"><th>Neuroma</th><td>None</td><td>In continuity</td><td>End or side</td></tr>
   <tr style="height:106px"><th>Motor march</th><td>Absent</td><td>Present</td><td>Absent without repair</td></tr>
-  <tr style="height:106px"><th>Tinel’s sign</th><td>Absent</td><td>Present, moves distally with recovery</td><td>Present, stays at the injury</td></tr>
-  <tr style="height:106px"><th>Recovery</th><td class="am">Complete, within 6 weeks</td><td>Over months, may be incomplete</td><td class="x">Poor, needs nerve repair</td></tr>
+  <tr style="height:106px"><th>Tinel’s sign</th><td>Absent</td><td>Moves distally</td><td>Stays at the injury</td></tr>
+  <tr style="height:106px"><th>Recovery</th><td class="am">Within 6 weeks</td><td>Over months</td><td class="x">Needs repair</td></tr>
   </tbody></table>
 </section>
 
@@ -245,7 +316,8 @@ td.x{color:var(--lost);font-weight:700}
   <div class="tabs" id="sunTabs" style="left:100px;top:196px;width:1720px"><button data-g="1">Grade I</button><button data-g="2">Grade II</button><button data-g="3">Grade III</button><button data-g="4">Grade IV</button><button data-g="5">Grade V</button></div>
   <div class="abs ng" id="sunN" style="left:100px;top:345px;width:1140px;height:380px"></div>
   <div class="layers" id="sunL"></div>
-  <div class="facts" id="sunF" style="top:790px;grid-template-columns:360px 1fr 560px"></div>
+  <div class="facts" id="sunF" style="top:790px;grid-template-columns:1fr 1fr 1fr"></div>
+  <button class="act" id="sunB" style="right:100px;top:938px">Play grades I to V</button>
 </section>
 
 <!-- 11 SUMMARY -->
@@ -275,22 +347,24 @@ function all(s,r){return Array.prototype.slice.call((r||document).querySelectorA
 var skin='<path d="M96 70C190 6 330 6 388 84C440 160 428 270 398 370C378 440 370 505 380 562C408 620 414 692 396 772C378 852 358 905 352 958L364 1010C370 1040 366 1070 356 1084L252 1084C244 1060 246 1030 254 1005L262 955C254 880 216 800 206 710C201 650 214 604 226 560C222 480 206 380 192 262C182 222 150 206 96 222Z"/>'+
  '<g fill="none" stroke-linecap="round"><path d="M264 1068L250 1136" stroke-width="WL"/><path d="M290 1074L284 1168" stroke-width="WF"/><path d="M318 1074L320 1180" stroke-width="WF"/><path d="M345 1070L354 1160" stroke-width="WF"/><path d="M340 985L398 1050L414 1090" stroke-width="WT" stroke-linejoin="round"/></g>';
 function sk(c,d){return '<g class="'+c+'" stroke-width="'+(d*2)+'" stroke-linejoin="round">'+skin.replace(/WL/,22+d*2).replace(/WF/g,25+d*2).replace(/WT/,30+d*2)+'</g>'}
-$('arm').innerHTML='<svg viewBox="0 0 560 1200" width="504" height="1080"><defs><linearGradient id="fd" x1="0" y1="0" x2="1" y2="0"><stop offset=".17" stop-color="#000"/><stop offset=".42" stop-color="#fff"/></linearGradient><mask id="mk" maskUnits="userSpaceOnUse" x="0" y="-20" width="560" height="1240"><rect y="-20" width="560" height="1240" fill="url(#fd)"/></mask></defs>'+
+$('arm').innerHTML='<svg viewBox="0 0 560 1200" width="504" height="1080"><defs><linearGradient id="fd" x1="0" y1="0" x2="1" y2="0"><stop offset=".17" stop-color="#000"/><stop offset=".42" stop-color="#fff"/></linearGradient><mask id="mk" maskUnits="userSpaceOnUse" x="0" y="-20" width="560" height="1240"><rect y="-20" width="560" height="1240" fill="url(#fd)"/></mask><clipPath id="u1"><polygon points="200 40 200 372 230 372 278 340 296 366 330 334 400 350 420 40"/></clipPath><clipPath id="d1"><polygon points="200 372 230 372 278 340 296 366 330 334 400 350 420 350 420 620 200 620"/></clipPath><clipPath id="u2"><polygon points="200 40 200 480 230 480 262 470 340 404 400 392 420 40"/></clipPath><clipPath id="d2"><polygon points="200 480 230 480 262 470 340 404 400 392 420 392 420 620 200 620"/></clipPath></defs>'+
 '<g mask="url(#mk)">'+sk('sk-o',4)+sk('sk',0)+'</g>'+
-'<g class="bone"><path d="M246 92C222 112 226 158 262 166C280 230 284 420 278 500C270 530 250 545 248 566C280 584 340 584 372 566C368 545 340 530 326 500C318 420 322 240 330 170C346 140 340 104 318 92C296 78 264 78 246 92Z"/><path d="M272 556C262 580 268 620 272 660C276 760 270 860 266 940L292 946C298 860 304 760 304 660C306 610 312 580 304 556Z"/><path d="M334 598C330 620 340 640 338 670C346 760 330 860 310 946L352 944C358 860 372 760 360 670C356 640 370 620 364 598Z"/></g>'+
+'<g class="bone"><path class="hum" d="M246 92C222 112 226 158 262 166C280 230 284 420 278 500C270 530 250 545 248 566C280 584 340 584 372 566C368 545 340 530 326 500C318 420 322 240 330 170C346 140 340 104 318 92C296 78 264 78 246 92Z"/><path d="M272 556C262 580 268 620 272 660C276 760 270 860 266 940L292 946C298 860 304 760 304 660C306 610 312 580 304 556Z"/><path d="M334 598C330 620 340 640 338 670C346 760 330 860 310 946L352 944C358 860 372 760 360 670C356 640 370 620 364 598Z"/></g>'+
 '<path class="patch" d="M252 250C280 226 340 230 356 262C366 330 352 440 340 500C310 516 272 512 256 494C246 420 240 320 252 250Z"/><path class="patch" d="M262 640C290 620 340 626 352 656C358 740 336 860 322 930L286 930C274 850 252 730 262 640Z"/><g class="patch" stroke="#ffb52e" stroke-linecap="round"><path stroke="none" d="M312 966H350C362 990 366 1040 356 1074H306C314 1040 316 1000 312 966Z"/><path fill="none" stroke-width="20" d="M345 1066L350 1118M318 1066L319 1130"/><path fill="none" stroke-width="22" stroke-linejoin="round" d="M345 992L396 1050L408 1076"/></g>'+
+'<g class="ev ev1" fill="#cfe3d6" fill-opacity=".5"><path clip-path="url(#u1)" d="M246 92C222 112 226 158 262 166C280 230 284 420 278 500C270 530 250 545 248 566C280 584 340 584 372 566C368 545 340 530 326 500C318 420 322 240 330 170C346 140 340 104 318 92C296 78 264 78 246 92Z"/><g class="lo1"><path clip-path="url(#d1)" d="M246 92C222 112 226 158 262 166C280 230 284 420 278 500C270 530 250 545 248 566C280 584 340 584 372 566C368 545 340 530 326 500C318 420 322 240 330 170C346 140 340 104 318 92C296 78 264 78 246 92Z"/></g></g><g class="ev ev2" fill="#cfe3d6" fill-opacity=".5"><path clip-path="url(#u2)" d="M246 92C222 112 226 158 262 166C280 230 284 420 278 500C270 530 250 545 248 566C280 584 340 584 372 566C368 545 340 530 326 500C318 420 322 240 330 170C346 140 340 104 318 92C296 78 264 78 246 92Z"/><g class="lo2"><path clip-path="url(#d2)" d="M246 92C222 112 226 158 262 166C280 230 284 420 278 500C270 530 250 545 248 566C280 584 340 584 372 566C368 545 340 530 326 500C318 420 322 240 330 170C346 140 340 104 318 92C296 78 264 78 246 92Z"/></g></g><g class="ev ev0"><g class="cr" fill="#d8b98a"><rect x="134" y="250" width="22" height="620" rx="8"/><rect x="66" y="226" width="150" height="38" rx="19" fill="#f0dcb8"/></g></g>'+
 '<path class="nv main" data-k="a" d="M128 128C170 150 200 180 222 214"/>'+
-'<path class="nv br" data-k="b1" d="M222 214C236 232 238 262 234 300"/>'+
+'<path class="nv br" data-b="0" data-k="b1" d="M222 214C236 232 238 262 234 300"/>'+
 '<path class="nv main" data-k="b" d="M222 214C244 262 268 308 300 352"/>'+
-'<path class="nv br" data-k="b2" d="M300 352C306 384 306 412 298 444"/>'+
+'<path class="nv br" data-b="1" data-k="b2" d="M300 352C306 384 306 412 298 444"/>'+
 '<path class="nv main" data-k="c" d="M300 352C326 386 350 412 358 448"/>'+
 '<path class="nv hide-a" data-k="c" d="M358 448C368 500 372 548 362 590"/>'+
-'<path class="nv br" data-k="c" d="M366 500C380 520 388 556 390 600"/>'+
-'<path class="nv main" data-k="d" d="M362 590C364 612 360 630 346 646"/>'+
+'<path class="nv br" data-b="2" data-k="c" d="M366 500C380 520 388 556 390 600"/>'+
+'<path class="nv main" data-b="3" data-k="d" d="M362 590C364 612 360 630 346 646"/>'+
 '<path class="nv main" data-k="p" d="M346 646C326 668 314 700 312 750C310 810 306 860 302 916"/>'+
-'<path class="nv br" data-k="p" d="M313 730C296 760 284 800 282 850M311 770C326 800 334 840 334 890"/>'+
+'<path class="nv br" data-b="4" data-k="p" d="M313 730C296 760 284 800 282 850M311 770C326 800 334 840 334 890"/>'+
 '<path class="nv br" data-k="s" d="M362 590C386 650 388 760 372 850C362 910 356 950 358 990M358 990C352 1020 346 1040 346 1060M358 990C372 1012 384 1030 394 1048"/>'+
-[['v',222,214,-66,8,'Axilla'],['h',300,352,-88,8,'Groove'],['l',346,646,-86,8,'Elbow']].map(function(h){return '<g class="hot" data-s="'+h[0]+'"><circle class="t" cx="'+h[1]+'" cy="'+h[2]+'" r="62"/><circle class="r" cx="'+h[1]+'" cy="'+h[2]+'" r="19"/></g>'}).join('')+'</svg>';
+'<g class="ev ev2"><path fill="none" stroke="#f1f8f3" stroke-width="10" stroke-linecap="round" d="M328 440L404 462"/></g><g class="ev ev3"><path class="sup" fill="#ff7d68" fill-opacity=".78" stroke="#ffb3a5" stroke-width="4" stroke-linejoin="round" d="M262 650C300 636 356 640 394 668L388 740C350 716 306 716 272 734Z"/></g><path id="pulse"/>'+
+[['v',222,214,-66,8,'Axilla'],['h',300,352,-88,8,'Groove'],['l',346,646,-86,8,'Elbow']].map(function(h){return '<g class="hot" data-s="'+h[0]+'"><circle class="t" cx="'+h[1]+'" cy="'+h[2]+'" r="62"/><circle class="q" cx="'+h[1]+'" cy="'+h[2]+'" r="19"/><circle class="r" cx="'+h[1]+'" cy="'+h[2]+'" r="19"/></g>'}).join('')+'</svg>';
 
 /* === HAND, side view: nested groups so each joint turns on its own origin === */
 function hand(){
@@ -303,29 +377,29 @@ function hand(){
  '<g transform="translate(322 200)"><g class="w">'+both(function(c,d){return f(c,d,6,3,1)})+
  both(function(c,d){return '<g transform="translate(30 20)"><g class="t"><path class="'+c+'" d="M0 0L56 20L112 20" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+(32+d*2)+'"/></g></g>'})+
  '<path class="nail" d="M0 0"/></g></g></svg>'}
-['siteHand','defHand','trapHand'].forEach(function(i){$(i).innerHTML=hand()});
+['siteHand','defHand','trapHand','cfHand'].forEach(function(i){$(i).innerHTML=hand()});
 
 /* === SITES === */
 var S={
-v:{c:'wd',def:'Wrist drop, weak elbow',lost:[1,1,1,1,1],dead:'b1 b b2 c d p s',cause:'Typical causes: crutch pressure, shoulder dislocation, fracture of the upper humerus.',sens:'Sensory loss: back of the arm, forearm and hand.'},
-h:{c:'wd',def:'Wrist drop',lost:[0,1,1,1,1],dead:'c d p s',cause:'Typical causes: fracture of the humeral shaft, Saturday night palsy, injection injury.',sens:'Sensory loss: mainly the dorsal first web space.'},
-l:{c:'fd',def:'Finger and thumb drop',lost:[0,0,0,1,1],dead:'p',cause:'Typical causes: fracture or dislocation at the elbow, radial head surgery, entrapment at the supinator.',sens:'Sensory loss: usually none. The wrist extends but drifts to the radial side.'}};
+v:{c:'wd',def:'Wrist drop, weak elbow',lost:[1,1,1,1,1],dead:'b1 b b2 c d p s',cause:'Crutch pressure, shoulder dislocation',sens:'Numb arm, forearm and hand'},
+h:{c:'wd',def:'Wrist drop',lost:[0,1,1,1,1],dead:'c d p s',cause:'Shaft fracture, Saturday night palsy',sens:'Numb first web space'},
+l:{c:'fd',def:'Finger and thumb drop',lost:[0,0,0,1,1],dead:'p',cause:'Elbow fracture, radial head surgery',sens:'Sensation usually normal'}};
 var M=[['Elbow extension','Triceps, anconeus'],['Midprone elbow flexion','Brachioradialis'],['Wrist extension','Extensor carpi radialis'],['Finger extension','Extensor digitorum'],['Thumb extension','Extensor pollicis longus']];
 var site='h';
 function nerve(dead){all('#arm .nv').forEach(function(p){var k=(' '+dead+' ').indexOf(' '+p.getAttribute('data-k')+' ')>=0;p.classList[k?'add':'remove']('dead')})}
 function setSite(s){site=s;var d=S[s];
  all('#siteTabs button').forEach(function(b){b.className=b.getAttribute('data-s')===s?'on':''});
  all('#arm .hot').forEach(function(b){b.classList[b.getAttribute('data-s')===s?'add':'remove']('on')});
- $('siteHand').className='abs hd '+d.c;$('siteDef').textContent=d.def;$('siteCause').textContent=d.cause;$('siteSens').textContent=d.sens;
+ $('siteHand').className='abs hd '+d.c;$('siteDef').textContent=d.def;$('siteCause').innerHTML='<b class="am">Causes:</b> '+d.cause;$('siteSens').textContent=d.sens;
  $('siteRows').innerHTML=M.map(function(m,i){return '<div class="'+(d.lost[i]?'x':'')+'"><div><b>'+m[0]+'</b><span>'+m[1]+'</span></div><i>'+(d.lost[i]?'Lost':'Spared')+'</i></div>'}).join('');
- nerve(d.dead)}
+ nerve(d.dead);if(ready&&n===3)pulse(R[s])}
 
 /* === DEFORMITY === */
-var D={'':['Normal',['The wrist, fingers and thumb all extend against gravity.','The wrist rests in slight extension, which gives the flexors a strong grip.','Radial nerve intact.']],
-wd:['Wrist drop',['The wrist extensors are paralysed, so the hand hangs in flexion.','The fingers and thumb drop with it.','Grip is weak: it improves when the wrist is held up for the patient.','Seen in high and very high palsy.']],
-fd:['Finger and thumb drop',['The wrist still extends, because its radial extensors are spared.','It drifts to the radial side, as extensor carpi ulnaris is paralysed.','The fingers cannot extend at the knuckles, and the thumb cannot extend.','Seen in low palsy.']]};
+var D={'':['Normal',['The hand holds itself up against gravity.']],
+wd:['Wrist drop',['Wrist extensors are paralysed.','Seen in high and very high palsy.']],
+fd:['Finger and thumb drop',['Radial wrist extensors are spared, so the wrist still lifts.','Seen in low palsy.']]};
 function setDef(d){all('#defTabs button').forEach(function(b){b.className=b.getAttribute('data-d')===d?'on':''});
- $('defHand').className='abs hd '+d;$('defH').textContent=D[d][0];$('defP').innerHTML=D[d][1].map(function(t){return '<p style="margin-top:26px;font-size:38px">'+t+'</p>'}).join('')}
+ $('defHand').className='abs hd '+d;$('defH').textContent=D[d][0];$('defP').innerHTML=D[d][1].map(function(t){return '<p style="margin-top:26px;font-size:42px">'+t+'</p>'}).join('')}
 
 /* === NERVE CUTAWAY === */
 var Y=[112,190,268];
@@ -338,36 +412,86 @@ function ng(id,W){
   return h+'</g>'}
  $(id).innerHTML='<svg viewBox="0 0 '+W+' 380" width="100%" height="100%">'+seg('mid',a-1,b+1)+seg('L',0,a)+seg('R',b,W)+
  '<g transform="translate('+(a-520)+' 0)"><path class="neu e2" d="M470 20C520 20 566 80 566 190S520 360 470 360C492 300 492 80 470 20Z"/><path class="neu ax" style="stroke-width:6" d="M500 116q24 20 44 -8M496 172q32 22 60 0M498 232q28 -20 54 12M498 296q20 -22 38 0"/></g>'+
+ Y.map(function(y,i){var L=W-a,q=(i*.5);return '<path class="rg rg'+(i+1)+'" style="stroke-dasharray:'+L+';stroke-dashoffset:'+L+'" d="M'+a+' '+y+'H'+W+'"/><path class="pl" style="--s:0;--e:-'+(a-30)+';animation-delay:-'+q+'s;stroke-dasharray:46 '+(2*W)+'" d="M0 '+y+'H'+(a-24)+'"/><path class="pf pf'+(i+1)+'" style="--s:0;--e:-'+W+';animation-duration:3s;animation-delay:-'+q+'s;stroke-dasharray:46 '+(2*W)+'" d="M0 '+y+'H'+W+'"/>'}).join('')+
+ '<path class="st" d="M'+(a+58)+' 24l54 26M'+(a+112)+' 24l-54 26M'+(a+58)+' 330l54 26M'+(a+112)+' 330l-54 26"/>'+
  '<path class="blk" fill="none" stroke="#ff7d68" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" d="M'+(mx+8)+' 50l-26 70l40 34l-36 60l38 36l-22 80"/></svg>'}
 ng('sedN',1720);ng('sunN',1140);
 function dmg(g){return ' b-my'+(g===1?' g1':'')+(g>1?' b-ax':'')+(g>2?' b-en':'')+(g>3?' b-pe':'')+(g>4?' b-ep':'')}
-var SD={1:['Conduction is blocked; the nerve is structurally normal','Pressure, such as Saturday night palsy','None. The axon stays alive beyond the injury','Complete and spontaneous, within weeks'],
-2:['Axons are broken; the internal architecture is preserved','Closed fracture, traction or longer compression','Wallerian degeneration occurs','Spontaneous over months, may be incomplete'],
-5:['The nerve is cut, or a segment is replaced by scar','Open wound, sharp cut or severe traction','Wallerian degeneration, with a neuroma at the cut end','Not spontaneous; nerve repair is required']};
-function setSed(g){all('#sedTabs button').forEach(function(b){b.className=+b.getAttribute('data-g')===g?'on':''});
- $('sedN').setAttribute('class','abs ng'+dmg(g));$('sedF').innerHTML=['What happens','Typical cause','Degeneration','Recovery'].map(function(h,i){return '<div><h3>'+h+'</h3><p>'+SD[g][i]+'</p></div>'}).join('')}
+var SD={1:['Saturday night palsy','None','Complete, within weeks','Show recovery'],
+2:['Closed fracture or traction','Wallerian, beyond the injury','Slow, over months','Show regrowth'],
+5:['Open wound or sharp cut','Wallerian, with a neuroma','Only after nerve repair','Repair the nerve']},sg=1;
+function rec(id,g,on){$(id).setAttribute('class','abs ng'+dmg(g)+(on?' rec':''))}
+function setSed(g){sg=g;all('#sedTabs button').forEach(function(b){b.className=+b.getAttribute('data-g')===g?'on':''});
+ rec('sedN',g,0);$('sedB').textContent=SD[g][3];$('sedF').innerHTML=['Cause','Degeneration','Recovery'].map(function(h,i){return '<div><h3>'+h+'</h3><p>'+SD[g][i]+'</p></div>'}).join('')}
+$('sedB').onclick=function(){var on=/ rec/.test($('sedN').getAttribute('class'));rec('sedN',sg,!on);this.textContent=on?SD[sg][3]:'Show injury again'};
 var LY=[['Myelin','#fff3d6'],['Axon','#e08a00'],['Endoneurium','#8fcdb9'],['Perineurium','#1f7f72'],['Epineurium','#3b9185']];
-var SU={1:['Neurapraxia','Local loss of myelin; the axons stay in continuity','Complete recovery'],2:['Axonotmesis','Axons break, but the endoneurial tubes still guide regrowth','Usually good but slow, about 1 mm a day'],3:['Axonotmesis','Tubes are lost, so fibres can regrow along the wrong path','Incomplete and variable'],4:['Axonotmesis','Only the epineurium holds; scar blocks regrowth','Unlikely without surgery'],5:['Neurotmesis','The nerve is completely divided','None without nerve repair']};
+var SU={1:['Neurapraxia','Complete'],2:['Axonotmesis','Good but slow'],3:['Axonotmesis','Incomplete'],4:['Axonotmesis','Unlikely without surgery'],5:['Neurotmesis','None without repair']};
 function setSun(g){all('#sunTabs button').forEach(function(b){b.className=+b.getAttribute('data-g')===g?'on':''});
  $('sunN').setAttribute('class','abs ng'+dmg(g));
  $('sunL').innerHTML=LY.map(function(l,i){return '<div class="'+(i<g?'x':'')+'"><span><span class="sw" style="background:'+l[1]+'"></span>'+l[0]+'</span><i>'+(i<g?'Damaged':'Intact')+'</i></div>'}).join('');
- $('sunF').innerHTML='<div><h3>Seddon equivalent</h3><p>'+SU[g][0]+'</p></div><div><h3>What it means</h3><p>'+SU[g][1]+'</p></div><div><h3>Recovery</h3><p>'+SU[g][2]+'</p></div>'}
+ $('sunF').innerHTML='<div><h3>Seddon equivalent</h3><p>'+SU[g][0]+'</p></div><div><h3>Recovery</h3><p>'+SU[g][1]+'</p></div>'}
+var tm=null;function stop(){clearTimeout(tm);tm=null;$('sunB').textContent='Play grades I to V'}
+$('sunB').onclick=function(){if(tm){stop();return}var g=1;$('sunB').textContent='Stop';(function f(){setSun(g);if(g++<5)tm=setTimeout(f,2000);else stop()})()};
 
-$('sum').innerHTML=[['Site decides the features','The higher the lesion, the more muscles and skin are lost.'],['Very high: axilla','Triceps is paralysed too, and the triceps reflex is lost.'],['High: radial groove','Wrist drop with triceps spared; first web space is numb.'],['Low: around the elbow','Finger and thumb drop; the wrist still extends.'],['Seddon: three types','Block, broken axons, or a divided nerve that needs repair.'],['Sunderland: five grades','Damage passes outward, one layer at a time.']].map(function(r){return '<div style="display:flex;height:98px;align-items:center;border-bottom:2px solid var(--line)"><h3 style="width:660px;font-size:42px;font-weight:700" class="am">'+r[0]+'</h3><p style="font-size:38px">'+r[1]+'</p></div>'}).join('');
+$('sum').innerHTML=[['Site decides the features','Higher lesion, more loss',5],['Very high: axilla','Triceps lost too',3,'v'],['High: radial groove','Wrist drop, triceps spared',3,'h'],['Low: around the elbow','Finger drop, wrist still lifts',3,'l'],['Seddon and Sunderland','From conduction block to complete division',9]].map(function(r,i){return '<button data-go="'+r[2]+'" data-s="'+(r[3]||'')+'" style="animation-delay:'+(.1*i)+'s"><b>'+r[0]+'</b><span>'+r[1]+'</span><svg viewBox="0 0 34 34"><path d="M13 6l11 11-11 11"/></svg></button>'}).join('');
+$('sum').addEventListener('click',function(e){var b=e.target;while(b&&b!==this&&b.tagName!=='BUTTON')b=b.parentNode;if(!b||b===this)return;var q=b.getAttribute('data-s');if(q)setSite(q);go(+b.getAttribute('data-go'))});
+
+/* === ARM: zoom, travelling signal, tap lists === */
+var ready=0,A='M128 128C170 150 200 180 222 214',B=A+'C244 262 268 308 300 352',C=B+'C326 386 350 412 358 448',E=C+'C368 500 372 548 362 590',G=E+'C364 612 360 630 346 646',P=G+'C326 668 314 700 312 750C310 810 306 860 302 916';
+var R={v:A,h:B,l:G,all:P};
+function pulse(d){var p=$('pulse');p.setAttribute('class','');if(!d)return;p.setAttribute('d',d);var L=p.getTotalLength();
+ p.style.strokeDasharray='34 3000';p.style.setProperty('--s',0);p.style.setProperty('--e',-(L-20));p.style.animationDuration=(.5+L/480)+'s';p.getBoundingClientRect();p.setAttribute('class','on')}
+function zoom(x,y,k,sx,sy){$('arm').style.transform=k?'translate('+(sx-1602-k*(.9*x-252))+'px,'+(sy-432-k*(.9*y-432))+'px) scale('+k+')':''}
+function acc(id,items,h,fn){var el=$(id);el.innerHTML=items.map(function(t){return '<button><b>'+t[0]+'</b><span>'+t[1]+'</span></button>'}).join('');var bs=all('button',el);
+ function set(i){bs.forEach(function(b,k){b.className=k===i?'on':'';b.style.height=k===i?(88+b.lastChild.offsetHeight+22)+'px':''});fn(i)}
+ bs.forEach(function(b,i){b.onclick=function(){set(i)}});return set}
+var LR=[A+'C236 232 238 262 234 300',B+'C306 384 306 412 298 444',C+'L366 500C380 520 388 556 390 600',G,P];
+var setLv=acc('lvl',[['Before the radial groove','Triceps, long and medial heads<br><i class="soft">Extend the elbow</i>'],['In the radial groove','Triceps, lateral head; anconeus<br><i class="soft">Extend the elbow</i>'],['Below the groove','Brachioradialis, extensor carpi radialis longus<br><i class="soft">Flex the elbow, extend the wrist</i>'],['Deep branch, before the supinator','Extensor carpi radialis brevis, supinator<br><i class="soft">Extend the wrist, turn the palm up</i>'],['After the supinator','Extensors of the fingers and thumb, extensor carpi ulnaris<br><i class="soft">Posterior interosseous nerve</i>']],196,function(i){
+ all('#arm .nv').forEach(function(p){p.classList[p.getAttribute('data-b')===String(i)?'add':'remove']('pick')});if(n===1){$('arm').className='show pick';pulse(LR[i])}});
+var WZ=[[200,250],[300,360],[330,430],[335,690]];
+var setWhy=acc('why',[['Axilla: exposed to pressure','A long crutch presses on the nerve.'],['Radial groove: close to bone','A shaft fracture can stretch, trap or cut it.'],['Lateral septum: tethered','It cannot slide away in a distal-third spiral fracture (Holstein–Lewis).'],['Supinator: tight tunnel','The deep branch passes under its fibrous edge.']],204,function(i){
+ if(n!==2)return;$('arm').className='show why e'+i;zoom(WZ[i][0],WZ[i][1],2,1420,520);pulse([A,B,C,G][i])});
+var pa=[0,1,2];
+var setSen=acc('sen',[['Back of the arm','Posterior cutaneous nerve of the arm<br><i class="soft">Lost only in a very high lesion</i>'],['Back of the forearm','Posterior cutaneous nerve of the forearm<br><i class="soft">Variable in a high lesion</i>'],['Lateral back of the hand','Superficial branch of the radial nerve<br><i class="soft">Most constant at the first web space</i>']],196,function(i){
+ var ps=all('#arm .patch');ps.forEach(function(p,k){p.classList[k===i?'add':'remove']('sel')});if(n!==8)return;$('arm').className='show sens one';var z=[[300,370],[305,780],[340,1030]][i];zoom(z[0],z[1],1.45,1440,540)});
+all('#arm .patch').forEach(function(p,i){p.addEventListener('click',function(){if(n===8)setSen(i)})});
+
+/* === CLINICAL FEATURES === */
+var CF=[['Cannot extend the wrist, knuckles or thumb','Grip is weak','Supination is weak, but biceps helps'],['First web space is numb','Higher lesions add the forearm and arm','Normal if only the deep branch is injured'],['Very high: triceps jerk is lost','High: triceps jerk stays','Brachioradialis jerk is lost in both']];
+function setRf(k){all('#rfT button').forEach(function(b){b.className=b.getAttribute('data-r')===k?'on':''});$('rfx').setAttribute('class','abs'+(k==='h'?' yes':''));$('rfR').innerHTML=k==='h'?'<span class="am">Jerk present</span>':'<span class="lo">No jerk</span>'}
+function setCf(c){all('#cfTabs button').forEach(function(b){b.className=+b.getAttribute('data-c')===c?'on':''});
+ $('cfP').innerHTML=CF[c].map(function(t){return '<p>'+t+'</p>'}).join('');$('cf0').className='vis'+(c===0?' on':'');$('cf2').className='vis'+(c===2?' on':'');
+ if(n!==4)return;if(c===1){all('#arm .patch').forEach(function(p,k){p.classList[k===2?'add':'remove']('sel')});$('arm').className='show sens one';zoom(340,1030,1.9,1440,600)}else{$('arm').className='';zoom()}}
+
+/* === HAND ATTEMPTS AND DRAG === */
+function once(id,c){var el=$(id);el.classList.remove('try');el.classList.remove('mcp');el.classList.remove('ip');el.getBoundingClientRect();el.classList.add(c);clearTimeout(el.t);el.t=setTimeout(function(){el.classList.remove(c)},1950)}
+$('tryS').onclick=function(){once('siteHand','try')};$('tMcp').onclick=function(){once('trapHand','mcp')};$('tIp').onclick=function(){once('trapHand','ip')};
+(function(){var el=$('defHand'),ws=all('.w',el),on=0,sy=0,base=0;
+ function dn(y){var d=el.className;on=1;sy=y;base=d.indexOf('wd')>0?62:d.indexOf('fd')>0?-16:-20}
+ function mv(y){if(!on)return;var s=$('stage').getBoundingClientRect().height/1080,a=Math.max(-50,Math.min(75,base+(y-sy)/s*.28));ws.forEach(function(w){w.style.transition='none';w.style.transform='rotate('+a+'deg)'})}
+ function up(){if(!on)return;on=0;ws.forEach(function(w){w.style.transition='';w.getBoundingClientRect();w.style.transform=''})}
+ el.addEventListener('touchstart',function(e){e.stopPropagation();x0=null;dn(e.touches[0].clientY)},{passive:true});
+ el.addEventListener('touchmove',function(e){e.preventDefault();mv(e.touches[0].clientY)},{passive:false});
+ el.addEventListener('touchend',up);el.addEventListener('touchcancel',up);
+ el.addEventListener('mousedown',function(e){dn(e.clientY)});document.addEventListener('mousemove',function(e){mv(e.clientY)});document.addEventListener('mouseup',up)})();
+all('table.ft').forEach(function(t){t.addEventListener('click',function(e){var c=e.target;while(c&&c!==t&&c.tagName!=='TD'&&c.tagName!=='TH')c=c.parentNode;if(!c||c===t)return;var i=c.cellIndex;t.className='ft'+(i&&t.className.indexOf('f'+i)<0?' f'+i:'')})});
 
 /* === DECK === */
 var sl=all('.slide'),n=0,armOn={0:'show hero',1:'show',2:'show',3:'show sites',8:'show sens',13:'show hero'};
 function go(i){n=Math.max(0,Math.min(sl.length-1,i));
  sl.forEach(function(s,k){s.classList[k===n?'add':'remove']('active')});
- $('arm').className=armOn[n]||'';nerve(n===3?S[site].dead:'');
+ $('arm').className=armOn[n]||'';zoom();stop();nerve(n===3?S[site].dead:'');pulse(n===3?R[site]:n===0||n===13?R.all:'');
+ all('#arm .nv').forEach(function(p){p.classList.remove('pick')});
+ if(n===1)setLv(0);if(n===2)setWhy(0);if(n===4)setCf(0);if(n===8)setSen(2);if(n===9)setSed(1);if(n===11)setSun(1);
  $('cnt').textContent=(n+1)+' / '+sl.length;
  $('prev').style.opacity=n?1:.35;$('next').style.opacity=n<sl.length-1?1:.35;
  all('#menu div button').forEach(function(b,k){b.className=k===n?'on':''});$('menu').className='';
  try{history.replaceState(null,'','#slide-'+(n+1))}catch(e){}}
 $('menu').querySelector('div').innerHTML=sl.map(function(s,i){return '<button data-i="'+i+'">'+s.getAttribute('data-t')+'</button>'}).join('');
 function tabs(id,at,fn){$(id).addEventListener('click',function(e){var b=e.target;while(b&&b.tagName!=='BUTTON'&&b!==this)b=b.parentNode;if(b&&b.tagName==='BUTTON')fn(b.getAttribute(at))})}
+tabs('cfTabs','data-c',function(c){setCf(+c)});tabs('rfT','data-r',setRf);setRf('v');
 tabs('siteTabs','data-s',setSite);tabs('defTabs','data-d',setDef);
-tabs('sedTabs','data-g',function(g){setSed(+g)});tabs('sunTabs','data-g',function(g){setSun(+g)});
+tabs('sedTabs','data-g',function(g){setSed(+g)});tabs('sunTabs','data-g',function(g){stop();setSun(+g)});
 all('#arm .hot').forEach(function(h){h.addEventListener('click',function(){setSite(h.getAttribute('data-s'))})});
 $('menu').addEventListener('click',function(e){var i=e.target.getAttribute('data-i');if(i!==null)go(+i);else if(e.target.id==='close')$('menu').className=''});
 $('prev').onclick=function(){go(n-1)};$('next').onclick=function(){go(n+1)};$('cnt').onclick=function(){$('menu').className='open'};
@@ -383,7 +507,7 @@ setSite('h');setDef('wd');setSed(1);setSun(1);
 /* leaders on slide 6, from text to the knuckle and the finger joint */
 (function(){var q=1000/640,R=Math.PI/180,mx=322+130*Math.cos(16*R)+6*Math.sin(16*R),my=200-130*Math.sin(16*R)+6*Math.cos(16*R),px=mx+66*Math.cos(51*R),py=my+66*Math.sin(51*R);
 $('ld1').setAttribute('d','M1100 260H960L'+(mx*q+10)+' '+(230+my*q-26));$('ld2').setAttribute('d','M1100 530H980L'+(px*q+18)+' '+(230+py*q-6))})();
-var m=/^#slide-(\d+)$/.exec(location.hash);go(m?m[1]-1:0);
+var m=/^#slide-(\d+)$/.exec(location.hash);ready=1;go(m?m[1]-1:0);
 })();
 </script>
 </body>
