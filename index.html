@@ -154,7 +154,6 @@ td.x{color:var(--lost);font-weight:700}
 @keyframes ipx{0%,100%{transform:rotate(0)}30%,45%{transform:rotate(72deg)}}
 .wd.try .w{animation:wdw 1.9s ease-in-out}.fd.try .w{animation:fdw 1.9s ease-in-out}.fd.try .m,.fd.mcp .m{animation:fdm 1.9s ease-in-out}
 .fd.ip .p{animation:ipx 1.9s ease-in-out}.loop.try .w{animation-iteration-count:infinite;animation-duration:2.6s}
-#defHand{cursor:grab;touch-action:none}
 /* features */
 .pts{position:absolute;left:100px;top:360px;width:800px}
 .pts p{font-size:42px;font-weight:500;line-height:1.3;padding:30px 0;border-bottom:2px solid var(--line);animation:rise .45s backwards}
@@ -226,7 +225,6 @@ table.f1 thead th:nth-child(2) button,table.f2 thead th:nth-child(3) button,tabl
   <h2>Sites of injury</h2>
   <div class="tabs" id="siteTabs" style="left:100px;top:196px;width:1220px">
     <button data-s="v">Very high<small>Axilla</small></button><button data-s="h">High<small>Radial groove</small></button><button data-s="l">Low<small>Around the elbow</small></button></div>
-  <button class="act" id="tryS" style="left:100px;top:326px;height:76px">Try to extend</button>
   <div class="abs hd" id="siteHand" style="left:0;top:350px;width:600px;height:450px"></div>
   <p class="abs big" id="siteDef" style="left:100px;top:790px;width:600px;font-size:44px;font-weight:800"></p>
   <div class="rows" id="siteRows"></div>
@@ -239,9 +237,7 @@ table.f1 thead th:nth-child(2) button,table.f2 thead th:nth-child(3) button,tabl
   <h2>Clinical features</h2>
   <div class="tabs" id="cfTabs" style="left:100px;top:196px;width:1000px"><button data-c="0">Motor</button><button data-c="1">Sensation</button><button data-c="2">Reflexes</button></div>
   <div class="pts" id="cfP"></div>
-  <div class="vis" id="cf0"><div class="abs hd wd try loop" id="cfHand" style="overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%);left:960px;top:240px;width:960px;height:720px"></div></div>
-  <div class="vis" id="cf2"><svg id="rfx" class="abs" style="left:1000px;top:330px" width="860" height="700" viewBox="0 0 860 700"><g stroke-linecap="round" fill="none"><g class="fore"><path stroke="#2f8178" stroke-width="112" d="M520 270V560"/><path stroke="#2f8178" stroke-width="70" d="M520 560V640"/><path stroke="#155a55" stroke-width="102" d="M520 270V560"/><path stroke="#155a55" stroke-width="60" d="M520 560V640"/></g><path stroke="#2f8178" stroke-width="142" d="M20 270H512"/><path stroke="#155a55" stroke-width="132" d="M20 270H516"/><path stroke="#ff7d68" stroke-width="34" opacity=".8" d="M70 232C200 204 330 212 400 226"/><path stroke="#f1f8f3" stroke-width="12" opacity=".8" d="M400 226L500 226"/><g class="ham"><path stroke="#b4d3cc" stroke-width="16" d="M720 60L462 150"/><path stroke="#ffb52e" stroke-width="46" d="M450 128L464 172"/></g></g></svg>
-    <div class="tabs" id="rfT" style="left:1300px;top:196px;width:520px"><button data-r="v">Very high</button><button data-r="h">High</button></div><p class="abs" id="rfR" style="left:1060px;top:780px;width:380px;font-size:40px;font-weight:700"></p></div>
+  <div class="vis" id="cf0"><div class="abs hd wd" id="cfHand" style="overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%);left:960px;top:240px;width:960px;height:720px"></div></div>
 </section>
 
 <!-- 6 COMPARISON -->
@@ -264,7 +260,7 @@ table.f1 thead th:nth-child(2) button,table.f2 thead th:nth-child(3) button,tabl
   <h2>Deformities</h2>
   <div class="tabs" id="defTabs" style="left:100px;top:196px;width:1100px"><button data-d="">Normal</button><button data-d="wd">Wrist drop</button><button data-d="fd">Finger drop</button></div>
   <div class="abs hd" id="defHand" style="left:0;top:300px;width:880px;height:660px"></div>
-  <p class="abs soft" style="left:1090px;top:780px;width:700px;font-size:34px">Drag the hand up, then let go</p>
+  
   <div class="abs" style="left:1090px;top:400px;width:730px"><h3 id="defH" style="font-size:60px;font-weight:800"></h3><div id="defP"></div></div>
 </section>
 
@@ -274,10 +270,8 @@ table.f1 thead th:nth-child(2) button,table.f2 thead th:nth-child(3) button,tabl
   <div class="abs hd fd" id="trapHand" style="left:0;top:230px;width:1000px;height:750px"></div>
   <svg class="abs" style="left:0;top:0" width="1920" height="1080"><g class="lead"><path id="ld1"/><path id="ld2"/></g></svg>
   <div class="abs" style="left:1120px;top:230px;width:700px"><h3 class="lo" style="font-size:48px">Knuckles cannot extend</h3><p style="margin:12px 0 22px">Extensor digitorum is paralysed.</p></div>
-  <button class="act" id="tMcp" style="left:1120px;top:366px">Try the knuckles</button>
-  <div class="abs" style="left:1120px;top:530px;width:700px"><h3 class="am" style="font-size:48px">Finger joints still extend</h3><p style="margin:12px 0 22px">Lumbricals and interossei do this.</p></div>
-  <button class="act" id="tIp" style="left:1120px;top:666px">Try the finger joints</button>
-  <h3 class="abs" style="left:1120px;top:850px;width:700px;font-size:48px">So test the knuckles</h3>
+  <div class="abs" style="left:1120px;top:500px;width:700px"><h3 class="am" style="font-size:48px">Finger joints still extend</h3><p style="margin:12px 0 22px">Lumbricals and interossei do this.</p></div>
+  <h3 class="abs" style="left:1120px;top:770px;width:700px;font-size:48px">So test the knuckles</h3>
 </section>
 
 <!-- 7 SENSORY -->
@@ -292,7 +286,6 @@ table.f1 thead th:nth-child(2) button,table.f2 thead th:nth-child(3) button,tabl
   <div class="tabs" id="sedTabs" style="left:100px;top:196px;width:1720px"><button data-g="1">Neurapraxia</button><button data-g="2">Axonotmesis</button><button data-g="5">Neurotmesis</button></div>
   <div class="abs ng" id="sedN" style="left:100px;top:326px;width:1720px;height:380px"></div>
   <div class="facts" id="sedF" style="top:750px"></div>
-  <button class="act" id="sedB" style="right:100px;top:938px"></button>
 </section>
 
 <!-- 9 SEDDON TABLE -->
@@ -317,7 +310,6 @@ table.f1 thead th:nth-child(2) button,table.f2 thead th:nth-child(3) button,tabl
   <div class="abs ng" id="sunN" style="left:100px;top:345px;width:1140px;height:380px"></div>
   <div class="layers" id="sunL"></div>
   <div class="facts" id="sunF" style="top:790px;grid-template-columns:1fr 1fr 1fr"></div>
-  <button class="act" id="sunB" style="right:100px;top:938px">Play grades I to V</button>
 </section>
 
 <!-- 11 SUMMARY -->
@@ -422,16 +414,16 @@ var SD={1:['Saturday night palsy','None','Complete, within weeks','Show recovery
 5:['Open wound or sharp cut','Wallerian, with a neuroma','Only after nerve repair','Repair the nerve']},sg=1;
 function rec(id,g,on){$(id).setAttribute('class','abs ng'+dmg(g)+(on?' rec':''))}
 function setSed(g){sg=g;all('#sedTabs button').forEach(function(b){b.className=+b.getAttribute('data-g')===g?'on':''});
- rec('sedN',g,0);$('sedB').textContent=SD[g][3];$('sedF').innerHTML=['Cause','Degeneration','Recovery'].map(function(h,i){return '<div><h3>'+h+'</h3><p>'+SD[g][i]+'</p></div>'}).join('')}
-$('sedB').onclick=function(){var on=/ rec/.test($('sedN').getAttribute('class'));rec('sedN',sg,!on);this.textContent=on?SD[sg][3]:'Show injury again'};
+ rec('sedN',g,0);$('sedF').innerHTML=['Cause','Degeneration','Recovery'].map(function(h,i){return '<div><h3>'+h+'</h3><p>'+SD[g][i]+'</p></div>'}).join('')}
+
 var LY=[['Myelin','#fff3d6'],['Axon','#e08a00'],['Endoneurium','#8fcdb9'],['Perineurium','#1f7f72'],['Epineurium','#3b9185']];
 var SU={1:['Neurapraxia','Complete'],2:['Axonotmesis','Good but slow'],3:['Axonotmesis','Incomplete'],4:['Axonotmesis','Unlikely without surgery'],5:['Neurotmesis','None without repair']};
 function setSun(g){all('#sunTabs button').forEach(function(b){b.className=+b.getAttribute('data-g')===g?'on':''});
  $('sunN').setAttribute('class','abs ng'+dmg(g));
  $('sunL').innerHTML=LY.map(function(l,i){return '<div class="'+(i<g?'x':'')+'"><span><span class="sw" style="background:'+l[1]+'"></span>'+l[0]+'</span><i>'+(i<g?'Damaged':'Intact')+'</i></div>'}).join('');
  $('sunF').innerHTML='<div><h3>Seddon equivalent</h3><p>'+SU[g][0]+'</p></div><div><h3>Recovery</h3><p>'+SU[g][1]+'</p></div>'}
-var tm=null;function stop(){clearTimeout(tm);tm=null;$('sunB').textContent='Play grades I to V'}
-$('sunB').onclick=function(){if(tm){stop();return}var g=1;$('sunB').textContent='Stop';(function f(){setSun(g);if(g++<5)tm=setTimeout(f,2000);else stop()})()};
+
+
 
 $('sum').innerHTML=[['Site decides the features','Higher lesion, more loss',5],['Very high: axilla','Triceps lost too',3,'v'],['High: radial groove','Wrist drop, triceps spared',3,'h'],['Low: around the elbow','Finger drop, wrist still lifts',3,'l'],['Seddon and Sunderland','From conduction block to complete division',9]].map(function(r,i){return '<button data-go="'+r[2]+'" data-s="'+(r[3]||'')+'" style="animation-delay:'+(.1*i)+'s"><b>'+r[0]+'</b><span>'+r[1]+'</span><svg viewBox="0 0 34 34"><path d="M13 6l11 11-11 11"/></svg></button>'}).join('');
 $('sum').addEventListener('click',function(e){var b=e.target;while(b&&b!==this&&b.tagName!=='BUTTON')b=b.parentNode;if(!b||b===this)return;var q=b.getAttribute('data-s');if(q)setSite(q);go(+b.getAttribute('data-go'))});
@@ -458,29 +450,17 @@ all('#arm .patch').forEach(function(p,i){p.addEventListener('click',function(){i
 
 /* === CLINICAL FEATURES === */
 var CF=[['Cannot extend the wrist, knuckles or thumb','Grip is weak','Supination is weak, but biceps helps'],['First web space is numb','Higher lesions add the forearm and arm','Normal if only the deep branch is injured'],['Very high: triceps jerk is lost','High: triceps jerk stays','Brachioradialis jerk is lost in both']];
-function setRf(k){all('#rfT button').forEach(function(b){b.className=b.getAttribute('data-r')===k?'on':''});$('rfx').setAttribute('class','abs'+(k==='h'?' yes':''));$('rfR').innerHTML=k==='h'?'<span class="am">Jerk present</span>':'<span class="lo">No jerk</span>'}
 function setCf(c){all('#cfTabs button').forEach(function(b){b.className=+b.getAttribute('data-c')===c?'on':''});
- $('cfP').innerHTML=CF[c].map(function(t){return '<p>'+t+'</p>'}).join('');$('cf0').className='vis'+(c===0?' on':'');$('cf2').className='vis'+(c===2?' on':'');
- if(n!==4)return;if(c===1){all('#arm .patch').forEach(function(p,k){p.classList[k===2?'add':'remove']('sel')});$('arm').className='show sens one';zoom(340,1030,1.9,1440,600)}else{$('arm').className='';zoom()}}
+ $('cfP').innerHTML=CF[c].map(function(t){return '<p>'+t+'</p>'}).join('');$('cf0').className='vis'+(c===0?' on':'');
+ if(n!==4)return;if(c===1){all('#arm .patch').forEach(function(p,k){p.classList[k===2?'add':'remove']('sel')});$('arm').className='show sens one';zoom(340,1030,1.9,1440,600)}else{$('arm').className=c===2?'show':'';zoom();pulse(c===2?R.all:'')}}
 
-/* === HAND ATTEMPTS AND DRAG === */
-function once(id,c){var el=$(id);el.classList.remove('try');el.classList.remove('mcp');el.classList.remove('ip');el.getBoundingClientRect();el.classList.add(c);clearTimeout(el.t);el.t=setTimeout(function(){el.classList.remove(c)},1950)}
-$('tryS').onclick=function(){once('siteHand','try')};$('tMcp').onclick=function(){once('trapHand','mcp')};$('tIp').onclick=function(){once('trapHand','ip')};
-(function(){var el=$('defHand'),ws=all('.w',el),on=0,sy=0,base=0;
- function dn(y){var d=el.className;on=1;sy=y;base=d.indexOf('wd')>0?62:d.indexOf('fd')>0?-16:-20}
- function mv(y){if(!on)return;var s=$('stage').getBoundingClientRect().height/1080,a=Math.max(-50,Math.min(75,base+(y-sy)/s*.28));ws.forEach(function(w){w.style.transition='none';w.style.transform='rotate('+a+'deg)'})}
- function up(){if(!on)return;on=0;ws.forEach(function(w){w.style.transition='';w.getBoundingClientRect();w.style.transform=''})}
- el.addEventListener('touchstart',function(e){e.stopPropagation();x0=null;dn(e.touches[0].clientY)},{passive:true});
- el.addEventListener('touchmove',function(e){e.preventDefault();mv(e.touches[0].clientY)},{passive:false});
- el.addEventListener('touchend',up);el.addEventListener('touchcancel',up);
- el.addEventListener('mousedown',function(e){dn(e.clientY)});document.addEventListener('mousemove',function(e){mv(e.clientY)});document.addEventListener('mouseup',up)})();
 all('table.ft').forEach(function(t){t.addEventListener('click',function(e){var c=e.target;while(c&&c!==t&&c.tagName!=='TD'&&c.tagName!=='TH')c=c.parentNode;if(!c||c===t)return;var i=c.cellIndex;t.className='ft'+(i&&t.className.indexOf('f'+i)<0?' f'+i:'')})});
 
 /* === DECK === */
 var sl=all('.slide'),n=0,armOn={0:'show hero',1:'show',2:'show',3:'show sites',8:'show sens',13:'show hero'};
 function go(i){n=Math.max(0,Math.min(sl.length-1,i));
  sl.forEach(function(s,k){s.classList[k===n?'add':'remove']('active')});
- $('arm').className=armOn[n]||'';zoom();stop();nerve(n===3?S[site].dead:'');pulse(n===3?R[site]:n===0||n===13?R.all:'');
+ $('arm').className=armOn[n]||'';zoom();nerve(n===3?S[site].dead:'');pulse(n===3?R[site]:n===0||n===13?R.all:'');
  all('#arm .nv').forEach(function(p){p.classList.remove('pick')});
  if(n===1)setLv(0);if(n===2)setWhy(0);if(n===4)setCf(0);if(n===8)setSen(2);if(n===9)setSed(1);if(n===11)setSun(1);
  $('cnt').textContent=(n+1)+' / '+sl.length;
@@ -489,9 +469,9 @@ function go(i){n=Math.max(0,Math.min(sl.length-1,i));
  try{history.replaceState(null,'','#slide-'+(n+1))}catch(e){}}
 $('menu').querySelector('div').innerHTML=sl.map(function(s,i){return '<button data-i="'+i+'">'+s.getAttribute('data-t')+'</button>'}).join('');
 function tabs(id,at,fn){$(id).addEventListener('click',function(e){var b=e.target;while(b&&b.tagName!=='BUTTON'&&b!==this)b=b.parentNode;if(b&&b.tagName==='BUTTON')fn(b.getAttribute(at))})}
-tabs('cfTabs','data-c',function(c){setCf(+c)});tabs('rfT','data-r',setRf);setRf('v');
+tabs('cfTabs','data-c',function(c){setCf(+c)});
 tabs('siteTabs','data-s',setSite);tabs('defTabs','data-d',setDef);
-tabs('sedTabs','data-g',function(g){setSed(+g)});tabs('sunTabs','data-g',function(g){stop();setSun(+g)});
+tabs('sedTabs','data-g',function(g){setSed(+g)});tabs('sunTabs','data-g',function(g){setSun(+g)});
 all('#arm .hot').forEach(function(h){h.addEventListener('click',function(){setSite(h.getAttribute('data-s'))})});
 $('menu').addEventListener('click',function(e){var i=e.target.getAttribute('data-i');if(i!==null)go(+i);else if(e.target.id==='close')$('menu').className=''});
 $('prev').onclick=function(){go(n-1)};$('next').onclick=function(){go(n+1)};$('cnt').onclick=function(){$('menu').className='open'};
