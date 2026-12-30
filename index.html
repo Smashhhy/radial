@@ -56,6 +56,7 @@ svg{display:block;overflow:visible}
 .lv{position:absolute;left:100px;width:1020px;padding-left:0}
 .lv h3{font-size:36px;font-weight:700;color:var(--amber)}
 .lv p{font-size:36px;margin-top:4px}
+.sm p{font-size:33px;line-height:1.35}.sm h3{font-size:35px}
 .lead{stroke:var(--soft);stroke-width:3;fill:none;opacity:.65}
 /* === MOVEMENT ROWS === */
 .rows{position:absolute;left:760px;top:352px;width:560px}
@@ -64,6 +65,7 @@ svg{display:block;overflow:visible}
 .rows span{font-size:26px;color:var(--soft)}
 .rows i{font-style:normal;font-weight:700;font-size:28px;color:var(--amber);transition:color .3s}
 .rows .x i{color:var(--lost)}
+.cols{position:absolute;left:100px;top:206px;width:1720px;display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:60px}.cols h3{font-size:44px;font-weight:800;color:var(--amber)}.cols ul{margin:14px 0 0;padding:0;list-style:none}.cols li{font-size:34px;line-height:1.35;padding:20px 0;border-bottom:2px solid var(--line)}
 /* === TABLES === */
 table{position:absolute;border-collapse:collapse;table-layout:fixed}
 th,td{text-align:left;padding:0 26px;border-bottom:2px solid var(--line);font-size:33px;line-height:1.25;height:94px;vertical-align:middle}
@@ -91,13 +93,14 @@ td.x{color:var(--lost);font-weight:700}
 .b-ep .L{transform:translateX(-22px)}.b-ep .R{transform:translateX(26px)}
 .b-ep .neu{opacity:1}
 .ng text{font:600 28px "RH Text",Roboto,sans-serif;fill:var(--ink)}
-.layers{position:absolute;left:1330px;top:372px;width:490px}
+.layers{position:absolute;left:1330px;top:330px;width:490px}
 .layers div{display:flex;justify-content:space-between;align-items:center;height:82px;border-bottom:2px solid var(--line);font-size:32px;font-weight:600}
 .layers i{font-style:normal;font-weight:700;color:var(--amber)}.layers .x i{color:var(--lost)}
 .sw{display:inline-block;width:28px;height:28px;border-radius:8px;margin-right:18px;vertical-align:-4px}
 .facts{position:absolute;left:100px;width:1720px;display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:60px}
 .facts h3{font-size:30px;font-weight:700;color:var(--soft)}
 .facts p{font-size:36px;font-weight:600;line-height:1.3;margin-top:8px}
+#sedF p,#sunF p{font-size:33px}
 /* === DECK CONTROLS === */
 #nav{position:absolute;left:100px;bottom:34px;display:flex;align-items:center;z-index:5}
 #nav button{height:76px;min-width:76px;border-radius:38px;background:var(--panel);margin-right:16px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700}
@@ -127,16 +130,26 @@ td.x{color:var(--lost);font-weight:700}
 <!-- 2 BRANCHES -->
 <section class="slide" data-t="Muscles supplied at each level">
   <h2>Muscles supplied at each level</h2>
-  <div class="lv" style="top:206px"><h3>Before the radial groove</h3><p>Triceps, long and medial heads</p></div>
-  <div class="lv" style="top:346px"><h3>In the radial groove</h3><p>Triceps, lateral head; anconeus</p></div>
-  <div class="lv" style="top:486px"><h3>Below the groove, above the elbow</h3><p>Brachioradialis, extensor carpi radialis longus</p></div>
-  <div class="lv" style="top:626px"><h3>Deep branch, before the supinator</h3><p>Extensor carpi radialis brevis, supinator</p></div>
-  <div class="lv" style="top:766px"><h3>After the supinator: posterior interosseous nerve</h3><p>Remaining extensors of the forearm, fingers and thumb</p></div>
+  <div class="lv sm" style="top:196px"><h3>Before the radial groove</h3><p>Triceps, long and medial heads: extend the elbow</p></div>
+  <div class="lv sm" style="top:316px"><h3>In the radial groove</h3><p>Triceps, lateral head; anconeus: extend the elbow</p></div>
+  <div class="lv sm" style="top:436px"><h3>Below the groove, above the elbow</h3><p>Brachioradialis: flexes the midprone elbow<br>Extensor carpi radialis longus: extends the wrist</p></div>
+  <div class="lv sm" style="top:602px"><h3>Deep branch, before the supinator</h3><p>Extensor carpi radialis brevis: extends the wrist<br>Supinator: turns the palm up</p></div>
+  <div class="lv sm" style="top:768px"><h3>After the supinator: posterior interosseous nerve</h3><p>Extensor digitorum, extensor carpi ulnaris, extensors of the thumb<br>and index finger, abductor pollicis longus</p></div>
   <svg class="abs" style="left:0;top:0" width="1920" height="1080"><g class="lead">
-    <path d="M560 228H1440L1540 206"/><path d="M500 368H1500L1612 318"/><path d="M730 508H1560L1668 440"/><path d="M700 648H1540L1662 570"/><path d="M960 788H1500L1630 700"/></g></svg>
+    <path d="M560 218H1440L1540 206"/><path d="M500 338H1500L1612 318"/><path d="M730 458H1560L1668 440"/><path d="M700 624H1540L1662 570"/><path d="M960 790H1500L1630 700"/></g></svg>
 </section>
 
-<!-- 3 SITES -->
+<!-- 3 WHY HERE -->
+<section class="slide" data-t="Why the nerve is injured here">
+  <h2>Why the nerve is injured here</h2>
+  <div class="lv sm" style="top:200px"><h3>Axilla: exposed to pressure</h3><p>A crutch that is too long presses the nerve against the humerus.<br>It is also stretched when the shoulder dislocates.</p></div>
+  <div class="lv sm" style="top:384px"><h3>Radial groove: lies close to bone</h3><p>A shaft fracture can bruise, stretch, trap or cut the nerve.<br>Pressure during deep sleep squeezes it against the bone.</p></div>
+  <div class="lv sm" style="top:568px"><h3>Lateral intermuscular septum: tethered</h3><p>The nerve is fixed where it pierces the septum and cannot slide away.<br>It is at risk in a distal-third spiral fracture (Holstein–Lewis).</p></div>
+  <div class="lv sm" style="top:752px"><h3>Supinator: confined space</h3><p>The deep branch passes under the fibrous edge of the muscle.<br>It can be compressed there, or injured in radial head surgery.</p></div>
+  <svg class="abs" style="left:0;top:0" width="1920" height="1080"><g class="lead"><path d="M600 222H1430L1538 200"/><path d="M700 406H1500L1610 322"/><path d="M790 590H1540L1668 412"/><path d="M600 774H1530L1656 586"/></g></svg>
+</section>
+
+<!-- 4 SITES -->
 <section class="slide" data-t="Sites of injury">
   <h2>Sites of injury</h2>
   <div class="tabs" id="siteTabs" style="left:100px;top:196px;width:1220px">
@@ -148,15 +161,26 @@ td.x{color:var(--lost);font-weight:700}
   <p class="abs" id="siteSens" style="left:100px;top:852px;width:600px;font-size:29px;line-height:1.35"></p>
 </section>
 
-<!-- 4 COMPARISON -->
+<!-- 5 CLINICAL FEATURES -->
+<section class="slide" data-t="Clinical features">
+  <h2>Clinical features</h2>
+  <div class="cols">
+    <div><h3>Motor</h3><ul><li>Cannot extend the wrist, fingers (at the knuckles) or thumb</li><li>Supination is weak, but biceps still supinates the flexed elbow</li><li>Grip is weak because the wrist cannot be held extended</li><li>Elbow extension is lost only in a very high palsy</li></ul></div>
+    <div><h3>Sensory</h3><ul><li>Numbness or tingling over the dorsal first web space</li><li>Back of the forearm may be affected in a high palsy</li><li>Back of the arm is affected in a very high palsy</li><li>Skin sensation is normal if only the deep branch is injured</li></ul></div>
+    <div><h3>Other signs</h3><ul><li>Very high: triceps and brachioradialis reflexes are both lost</li><li>High: triceps reflex stays, brachioradialis reflex is lost</li><li>Wasting of the back of the forearm develops over weeks</li><li>Wrist stiffness in flexion if the hand is left unsupported</li></ul></div>
+  </div>
+</section>
+
+<!-- 6 COMPARISON -->
 <section class="slide" data-t="Comparing the three levels">
   <h2>Comparing the three levels</h2>
-  <table style="left:100px;top:196px;width:1720px"><colgroup><col style="width:25%"><col><col><col></colgroup>
+  <table style="left:100px;top:182px;width:1720px"><colgroup><col style="width:25%"><col><col><col></colgroup>
   <thead><tr><th></th><th>Very high</th><th>High</th><th>Low</th></tr></thead>
   <tbody>
   <tr><th>Site</th><td>Axilla</td><td>Radial groove</td><td>Around the elbow</td></tr>
   <tr><th>Elbow extension</th><td class="x">Lost</td><td>Spared</td><td>Spared</td></tr>
   <tr><th>Wrist extension</th><td class="x">Lost</td><td class="x">Lost</td><td>Spared, drifts radially</td></tr>
+  <tr><th>Brachioradialis</th><td class="x">Lost</td><td class="x">Lost</td><td>Spared</td></tr>
   <tr><th>Finger and thumb extension</th><td class="x">Lost</td><td class="x">Lost</td><td class="x">Lost</td></tr>
   <tr><th>Sensory loss</th><td>Back of arm, forearm and hand</td><td>Mainly the first web space</td><td>Usually none</td></tr>
   <tr><th>Deformity</th><td>Wrist drop, weak elbow</td><td>Wrist drop</td><td>Finger and thumb drop</td></tr>
@@ -176,16 +200,17 @@ td.x{color:var(--lost);font-weight:700}
   <h2>Finger drop can be missed</h2>
   <div class="abs hd fd" id="trapHand" style="left:0;top:230px;width:1000px;height:750px"></div>
   <svg class="abs" style="left:0;top:0" width="1920" height="1080"><g class="lead"><path id="ld1"/><path id="ld2"/></g></svg>
-  <div class="abs" style="left:1120px;top:290px;width:700px"><h3 class="lo" style="font-size:44px">Metacarpophalangeal joint: cannot extend</h3><p style="margin-top:12px">Extensor digitorum is paralysed.</p></div>
-  <div class="abs" style="left:1120px;top:560px;width:700px"><h3 class="am" style="font-size:44px">Interphalangeal joints: still extend</h3><p style="margin-top:12px">Lumbricals and interossei do this. They are supplied by the median and ulnar nerves.</p></div>
+  <div class="abs" style="left:1120px;top:230px;width:700px"><h3 class="lo" style="font-size:44px">Metacarpophalangeal joint: cannot extend</h3><p style="margin-top:12px">Extensor digitorum is paralysed.</p></div>
+  <div class="abs" style="left:1120px;top:500px;width:700px"><h3 class="am" style="font-size:44px">Interphalangeal joints: still extend</h3><p style="margin-top:12px">Lumbricals and interossei do this. They are supplied by the median and ulnar nerves.</p></div>
+  <div class="abs" style="left:1120px;top:812px;width:700px"><h3 style="font-size:44px">So look at the knuckles</h3><p style="margin-top:12px">Straight fingertips do not rule out a radial nerve palsy.</p></div>
 </section>
 
 <!-- 7 SENSORY -->
 <section class="slide" data-t="Sensory loss">
   <h2>Sensory loss</h2>
-  <div class="lv" style="top:240px"><h3>Back of the arm</h3><p>Posterior cutaneous nerve of the arm</p><p class="soft" style="font-size:32px">Lost only in a very high lesion</p></div>
-  <div class="lv" style="top:460px"><h3>Back of the forearm</h3><p>Posterior cutaneous nerve of the forearm</p><p class="soft" style="font-size:32px">Lost in a very high lesion, variable in a high one</p></div>
-  <div class="lv" style="top:680px"><h3>Lateral part of the back of the hand</h3><p>Superficial branch of the radial nerve</p><p class="soft" style="font-size:32px">Most constant at the first web space; spared in a low lesion</p></div>
+  <div class="lv" style="top:240px"><h3>Back of the arm</h3><p>Posterior cutaneous nerve of the arm</p><p class="soft" style="font-size:32px">Given off in the axilla, so it is lost only in a very high lesion</p></div>
+  <div class="lv" style="top:460px"><h3>Back of the forearm</h3><p>Posterior cutaneous nerve of the forearm</p><p class="soft" style="font-size:32px">Given off in the radial groove; loss is variable in a high lesion</p></div>
+  <div class="lv" style="top:680px"><h3>Lateral part of the back of the hand</h3><p>Superficial branch of the radial nerve</p><p class="soft" style="font-size:32px">Most constant at the first web space; spared in a deep branch injury</p><p class="soft" style="font-size:32px">Overlap from neighbouring nerves keeps the numb area small</p></div>
   <svg class="abs" style="left:0;top:0" width="1920" height="1080"><g class="lead"><path d="M420 262H1450L1590 310"/><path d="M500 482H1450L1590 690"/><path d="M750 702H1430L1650 925"/></g></svg>
 </section>
 
@@ -193,8 +218,8 @@ td.x{color:var(--lost);font-weight:700}
 <section class="slide" data-t="Seddon's classification">
   <h2>Seddon’s classification</h2>
   <div class="tabs" id="sedTabs" style="left:100px;top:196px;width:1720px"><button data-g="1">Neurapraxia</button><button data-g="2">Axonotmesis</button><button data-g="5">Neurotmesis</button></div>
-  <div class="abs ng" id="sedN" style="left:100px;top:350px;width:1720px;height:380px"></div>
-  <div class="facts" id="sedF" style="top:765px"></div>
+  <div class="abs ng" id="sedN" style="left:100px;top:326px;width:1720px;height:380px"></div>
+  <div class="facts" id="sedF" style="top:738px;grid-template-columns:repeat(4,1fr);column-gap:44px"></div>
 </section>
 
 <!-- 9 SEDDON TABLE -->
@@ -203,11 +228,12 @@ td.x{color:var(--lost);font-weight:700}
   <table style="left:100px;top:206px;width:1720px"><colgroup><col style="width:19%"><col><col><col></colgroup>
   <thead><tr><th></th><th>Neurapraxia</th><th>Axonotmesis</th><th>Neurotmesis</th></tr></thead>
   <tbody>
-  <tr style="height:120px"><th>Pathology</th><td>Conduction block, anatomy normal</td><td>Axons broken, nerve intact</td><td>Axons and nerve both broken</td></tr>
-  <tr style="height:120px"><th>Degeneration</th><td>None</td><td>Proximal and distal</td><td>Proximal and distal</td></tr>
-  <tr style="height:120px"><th>Neuroma</th><td>None</td><td>Neuroma in continuity</td><td>End or side neuroma</td></tr>
-  <tr style="height:120px"><th>Motor march</th><td>Absent</td><td>Present</td><td>Absent without repair</td></tr>
-  <tr style="height:120px"><th>Recovery</th><td class="am">Complete, within 6 weeks</td><td>Over months, may be incomplete</td><td class="x">Poor, needs nerve repair</td></tr>
+  <tr style="height:106px"><th>Pathology</th><td>Conduction block, anatomy normal</td><td>Axons broken, nerve intact</td><td>Axons and nerve both broken</td></tr>
+  <tr style="height:106px"><th>Degeneration</th><td>None</td><td>Proximal and distal</td><td>Proximal and distal</td></tr>
+  <tr style="height:106px"><th>Neuroma</th><td>None</td><td>Neuroma in continuity</td><td>End or side neuroma</td></tr>
+  <tr style="height:106px"><th>Motor march</th><td>Absent</td><td>Present</td><td>Absent without repair</td></tr>
+  <tr style="height:106px"><th>Tinel’s sign</th><td>Absent</td><td>Present, moves distally with recovery</td><td>Present, stays at the injury</td></tr>
+  <tr style="height:106px"><th>Recovery</th><td class="am">Complete, within 6 weeks</td><td>Over months, may be incomplete</td><td class="x">Poor, needs nerve repair</td></tr>
   </tbody></table>
 </section>
 
@@ -215,9 +241,9 @@ td.x{color:var(--lost);font-weight:700}
 <section class="slide" data-t="Sunderland's classification">
   <h2>Sunderland’s classification</h2>
   <div class="tabs" id="sunTabs" style="left:100px;top:196px;width:1720px"><button data-g="1">Grade I</button><button data-g="2">Grade II</button><button data-g="3">Grade III</button><button data-g="4">Grade IV</button><button data-g="5">Grade V</button></div>
-  <div class="abs ng" id="sunN" style="left:100px;top:385px;width:1140px;height:380px"></div>
+  <div class="abs ng" id="sunN" style="left:100px;top:345px;width:1140px;height:380px"></div>
   <div class="layers" id="sunL"></div>
-  <div class="facts" id="sunF" style="top:830px;grid-template-columns:1fr 2fr"></div>
+  <div class="facts" id="sunF" style="top:790px;grid-template-columns:360px 1fr 560px"></div>
 </section>
 
 <!-- 11 SUMMARY -->
@@ -287,9 +313,9 @@ function setSite(s){site=s;var d=S[s];
  nerve(d.dead)}
 
 /* === DEFORMITY === */
-var D={'':['Normal',['Wrist, fingers and thumb all extend.','Radial nerve intact.']],
-wd:['Wrist drop',['The wrist cannot be extended and hangs in flexion.','Fingers and thumb drop with it.','Seen in high and very high palsy.']],
-fd:['Finger and thumb drop',['The wrist still extends, because its radial extensors are spared.','Fingers cannot extend at the knuckles, and the thumb cannot extend.','Seen in low palsy.']]};
+var D={'':['Normal',['The wrist, fingers and thumb all extend against gravity.','The wrist rests in slight extension, which gives the flexors a strong grip.','Radial nerve intact.']],
+wd:['Wrist drop',['The wrist extensors are paralysed, so the hand hangs in flexion.','The fingers and thumb drop with it.','Grip is weak: it improves when the wrist is held up for the patient.','Seen in high and very high palsy.']],
+fd:['Finger and thumb drop',['The wrist still extends, because its radial extensors are spared.','It drifts to the radial side, as extensor carpi ulnaris is paralysed.','The fingers cannot extend at the knuckles, and the thumb cannot extend.','Seen in low palsy.']]};
 function setDef(d){all('#defTabs button').forEach(function(b){b.className=b.getAttribute('data-d')===d?'on':''});
  $('defHand').className='abs hd '+d;$('defH').textContent=D[d][0];$('defP').innerHTML=D[d][1].map(function(t){return '<p style="margin-top:26px;font-size:38px">'+t+'</p>'}).join('')}
 
@@ -307,25 +333,25 @@ function ng(id,W){
  '<path class="blk" fill="none" stroke="#ff7d68" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" d="M'+(mx+8)+' 50l-26 70l40 34l-36 60l38 36l-22 80"/></svg>'}
 ng('sedN',1720);ng('sunN',1140);
 function dmg(g){return ' b-my'+(g===1?' g1':'')+(g>1?' b-ax':'')+(g>2?' b-en':'')+(g>3?' b-pe':'')+(g>4?' b-ep':'')}
-var SD={1:['Conduction is blocked; the nerve is structurally normal','No Wallerian degeneration','Complete and spontaneous, within weeks'],
-2:['Axons damaged, internal architecture preserved','Wallerian degeneration occurs','Spontaneous over months, may be incomplete'],
-5:['The nerve is cut, or a segment is scarred','Wallerian degeneration occurs','Not spontaneous; nerve repair is required']};
+var SD={1:['Conduction is blocked; the nerve is structurally normal','Pressure, such as Saturday night palsy','None. The axon stays alive beyond the injury','Complete and spontaneous, within weeks'],
+2:['Axons are broken; the internal architecture is preserved','Closed fracture, traction or longer compression','Wallerian degeneration occurs','Spontaneous over months, may be incomplete'],
+5:['The nerve is cut, or a segment is replaced by scar','Open wound, sharp cut or severe traction','Wallerian degeneration, with a neuroma at the cut end','Not spontaneous; nerve repair is required']};
 function setSed(g){all('#sedTabs button').forEach(function(b){b.className=+b.getAttribute('data-g')===g?'on':''});
- $('sedN').setAttribute('class','abs ng'+dmg(g));$('sedF').innerHTML=['What happens','Degeneration','Recovery'].map(function(h,i){return '<div><h3>'+h+'</h3><p>'+SD[g][i]+'</p></div>'}).join('')}
+ $('sedN').setAttribute('class','abs ng'+dmg(g));$('sedF').innerHTML=['What happens','Typical cause','Degeneration','Recovery'].map(function(h,i){return '<div><h3>'+h+'</h3><p>'+SD[g][i]+'</p></div>'}).join('')}
 var LY=[['Myelin','#fff3d6'],['Axon','#e08a00'],['Endoneurium','#8fcdb9'],['Perineurium','#1f7f72'],['Epineurium','#3b9185']];
-var SU={1:['Neurapraxia','Complete recovery'],2:['Axonotmesis','Recovery is usually good but slow, about 1 mm a day'],3:['Axonotmesis','Recovery is incomplete and variable'],4:['Axonotmesis','Recovery is unlikely without surgery'],5:['Neurotmesis','No recovery without nerve repair']};
+var SU={1:['Neurapraxia','Local loss of myelin; the axons stay in continuity','Complete recovery'],2:['Axonotmesis','Axons break, but the endoneurial tubes still guide regrowth','Usually good but slow, about 1 mm a day'],3:['Axonotmesis','Tubes are lost, so fibres can regrow along the wrong path','Incomplete and variable'],4:['Axonotmesis','Only the epineurium holds; scar blocks regrowth','Unlikely without surgery'],5:['Neurotmesis','The nerve is completely divided','None without nerve repair']};
 function setSun(g){all('#sunTabs button').forEach(function(b){b.className=+b.getAttribute('data-g')===g?'on':''});
  $('sunN').setAttribute('class','abs ng'+dmg(g));
  $('sunL').innerHTML=LY.map(function(l,i){return '<div class="'+(i<g?'x':'')+'"><span><span class="sw" style="background:'+l[1]+'"></span>'+l[0]+'</span><i>'+(i<g?'Damaged':'Intact')+'</i></div>'}).join('');
- $('sunF').innerHTML='<div><h3>Seddon equivalent</h3><p>'+SU[g][0]+'</p></div><div><h3>Outcome</h3><p>'+SU[g][1]+'</p></div>'}
+ $('sunF').innerHTML='<div><h3>Seddon equivalent</h3><p>'+SU[g][0]+'</p></div><div><h3>What it means</h3><p>'+SU[g][1]+'</p></div><div><h3>Recovery</h3><p>'+SU[g][2]+'</p></div>'}
 
-$('sum').innerHTML=[['Site decides the features','The higher the lesion, the more muscles are lost.'],['Very high: axilla','Triceps is paralysed too.'],['High: radial groove','Wrist drop, with triceps spared.'],['Low: around the elbow','Finger and thumb drop; the wrist still extends.'],['Seddon: three types','Neurapraxia, axonotmesis, neurotmesis.'],['Sunderland: five grades','Damage passes outward, one layer at a time.']].map(function(r){return '<div style="display:flex;height:98px;align-items:center;border-bottom:2px solid var(--line)"><h3 style="width:660px;font-size:42px;font-weight:700" class="am">'+r[0]+'</h3><p style="font-size:38px">'+r[1]+'</p></div>'}).join('');
+$('sum').innerHTML=[['Site decides the features','The higher the lesion, the more muscles and skin are lost.'],['Very high: axilla','Triceps is paralysed too, and the triceps reflex is lost.'],['High: radial groove','Wrist drop with triceps spared; first web space is numb.'],['Low: around the elbow','Finger and thumb drop; the wrist still extends.'],['Seddon: three types','Block, broken axons, or a divided nerve that needs repair.'],['Sunderland: five grades','Damage passes outward, one layer at a time.']].map(function(r){return '<div style="display:flex;height:98px;align-items:center;border-bottom:2px solid var(--line)"><h3 style="width:660px;font-size:42px;font-weight:700" class="am">'+r[0]+'</h3><p style="font-size:38px">'+r[1]+'</p></div>'}).join('');
 
 /* === DECK === */
-var sl=all('.slide'),n=0,armOn={0:'show hero',1:'show',2:'show sites',6:'show sens'};
+var sl=all('.slide'),n=0,armOn={0:'show hero',1:'show',2:'show',3:'show sites',8:'show sens'};
 function go(i){n=Math.max(0,Math.min(sl.length-1,i));
  sl.forEach(function(s,k){s.classList[k===n?'add':'remove']('active')});
- $('arm').className=armOn[n]||'';nerve(n===2?S[site].dead:'');
+ $('arm').className=armOn[n]||'';nerve(n===3?S[site].dead:'');
  $('cnt').textContent=(n+1)+' / '+sl.length;
  $('prev').style.opacity=n?1:.35;$('next').style.opacity=n<sl.length-1?1:.35;
  all('#menu div button').forEach(function(b,k){b.className=k===n?'on':''});$('menu').className='';
@@ -348,7 +374,7 @@ addEventListener('resize',fit);fit();
 setSite('h');setDef('wd');setSed(1);setSun(1);
 /* leaders on slide 6, from text to the knuckle and the finger joint */
 (function(){var q=1000/640,R=Math.PI/180,mx=322+130*Math.cos(16*R)+6*Math.sin(16*R),my=200-130*Math.sin(16*R)+6*Math.cos(16*R),px=mx+66*Math.cos(51*R),py=my+66*Math.sin(51*R);
-$('ld1').setAttribute('d','M1100 320H960L'+(mx*q+10)+' '+(230+my*q-26));$('ld2').setAttribute('d','M1100 590H980L'+(px*q+18)+' '+(230+py*q-6))})();
+$('ld1').setAttribute('d','M1100 260H960L'+(mx*q+10)+' '+(230+my*q-26));$('ld2').setAttribute('d','M1100 530H980L'+(px*q+18)+' '+(230+py*q-6))})();
 var m=/^#slide-(\d+)$/.exec(location.hash);go(m?m[1]-1:0);
 })();
 </script>
