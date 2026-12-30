@@ -192,8 +192,9 @@ table.f1 thead th:nth-child(2) button,table.f2 thead th:nth-child(3) button,tabl
 #sum b{width:600px;font-size:40px;font-weight:700;color:var(--amber);font-family:"RH Display",Roboto,sans-serif}#sum span{flex:1;font-size:36px}
 #sum svg{width:34px;height:34px;fill:none;stroke:var(--soft);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#arm.hero .nv.main{stroke-dashoffset:0}}
-#menu div button{padding-top:0!important;padding-bottom:0!important;height:98px!important;min-height:0!important}#menu>div{gap:14px 40px!important}
+#menu div button{padding-top:0!important;padding-bottom:0!important;height:86px!important;min-height:0!important}#menu>div{gap:14px 40px!important}
 .acc i{font-style:normal}#arm.hero #pulse{animation-delay:2.4s;}
+.ph{border-radius:20px;background-color:var(--deep);object-fit:cover}.cr2{font-size:24px;line-height:1.35}
 </style>
 </head>
 <body>
@@ -201,7 +202,7 @@ table.f1 thead th:nth-child(2) button,table.f2 thead th:nth-child(3) button,tabl
 <div id="arm"></div>
 
 <!-- 1 TITLE -->
-<section class="slide" data-t="Title">
+<section class="slide" data-k="0" data-t="Title">
   <h1 class="abs" style="left:100px;top:270px;width:1000px;font-size:160px;line-height:.98;font-weight:800;letter-spacing:-.03em">Radial nerve injury</h1>
   <p class="abs" style="left:106px;top:620px;width:820px;font-size:44px">Site of injury, clinical features and classification</p>
   <p class="abs" style="left:106px;top:784px;font-size:40px;font-weight:600">Rehan</p>
@@ -209,19 +210,26 @@ table.f1 thead th:nth-child(2) button,table.f2 thead th:nth-child(3) button,tabl
 </section>
 
 <!-- 2 BRANCHES -->
-<section class="slide" data-t="Muscles supplied at each level">
+<section class="slide" data-k="1" data-t="Muscles supplied at each level">
   <h2>Muscles supplied at each level</h2>
   <div class="acc" id="lvl" style="width:1060px"></div>
 </section>
 
 <!-- 3 WHY HERE -->
-<section class="slide" data-t="Why the nerve is injured here">
+<section class="slide" data-k="2" data-t="Why the nerve is injured here">
   <h2>Why the nerve is injured here</h2>
   <div class="acc" id="why" style="width:800px"></div>
 </section>
 
 <!-- 4 SITES -->
-<section class="slide" data-t="Sites of injury">
+<section class="slide" data-k="20" data-t="Humeral shaft fracture">
+  <h2>Humeral shaft fracture</h2>
+  <img class="abs ph" data-src="https://commons.wikimedia.org/wiki/Special:FilePath/Humerus_spiral_fracture.png?width=960" alt="X-ray of a spiral fracture of the humeral shaft" style="left:1040px;top:70px;width:780px;height:776px">
+  <div class="abs" style="left:100px;top:260px;width:820px"><h3 class="am" style="font-size:52px">Spiral fracture on X-ray</h3><p style="margin-top:22px;font-size:42px">The radial nerve lies close to the bone here, so sharp or displaced ends can injure it.</p></div>
+  <p class="abs soft cr2" style="left:1040px;top:862px;width:780px">X-ray: RSJThompson, Wikimedia Commons, CC BY-SA 3.0</p>
+</section>
+
+<section class="slide" data-k="3" data-t="Sites of injury">
   <h2>Sites of injury</h2>
   <div class="tabs" id="siteTabs" style="left:100px;top:196px;width:1220px">
     <button data-s="v">Very high<small>Axilla</small></button><button data-s="h">High<small>Radial groove</small></button><button data-s="l">Low<small>Around the elbow</small></button></div>
@@ -233,7 +241,7 @@ table.f1 thead th:nth-child(2) button,table.f2 thead th:nth-child(3) button,tabl
 </section>
 
 <!-- 5 CLINICAL FEATURES -->
-<section class="slide" data-t="Clinical features">
+<section class="slide" data-k="4" data-t="Clinical features">
   <h2>Clinical features</h2>
   <div class="tabs" id="cfTabs" style="left:100px;top:196px;width:1000px"><button data-c="0">Motor</button><button data-c="1">Sensation</button><button data-c="2">Reflexes</button></div>
   <div class="pts" id="cfP"></div>
@@ -241,7 +249,7 @@ table.f1 thead th:nth-child(2) button,table.f2 thead th:nth-child(3) button,tabl
 </section>
 
 <!-- 6 COMPARISON -->
-<section class="slide" data-t="Comparing the three levels">
+<section class="slide" data-k="5" data-t="Comparing the three levels">
   <h2>Comparing the three levels</h2>
   <table class="ft" style="left:100px;top:206px;width:1720px"><colgroup><col style="width:25%"><col><col><col></colgroup>
   <thead><tr><th></th><th><button>Very high</button></th><th><button>High</button></th><th><button>Low</button></th></tr></thead>
@@ -256,7 +264,7 @@ table.f1 thead th:nth-child(2) button,table.f2 thead th:nth-child(3) button,tabl
 </section>
 
 <!-- 5 DEFORMITY -->
-<section class="slide" data-t="Deformities">
+<section class="slide" data-k="6" data-t="Deformities">
   <h2>Deformities</h2>
   <div class="tabs" id="defTabs" style="left:100px;top:196px;width:1100px"><button data-d="">Normal</button><button data-d="wd">Wrist drop</button><button data-d="fd">Finger drop</button></div>
   <div class="abs hd" id="defHand" style="left:0;top:300px;width:880px;height:660px"></div>
@@ -265,7 +273,15 @@ table.f1 thead th:nth-child(2) button,table.f2 thead th:nth-child(3) button,tabl
 </section>
 
 <!-- 6 TRAP -->
-<section class="slide" data-t="Finger drop can be missed">
+<section class="slide" data-k="21" data-t="Wrist drop in a patient">
+  <h2>Wrist drop in a patient</h2>
+  <video class="abs ph" id="vid" muted loop playsinline webkit-playsinline preload="none" style="left:100px;top:196px;width:1120px;height:630px" data-src="https://www.dropbox.com/scl/fi/l1ehd6jexyr4pgpnzh5rr/radial-nerve-palsy-PE-combined.mp4?rlkey=w0xiqlpr8i85te1pdev5wqlkd&amp;raw=1"></video>
+  <div class="abs ph" id="pho" style="left:1260px;top:196px;width:560px;height:296px;background-size:178.3% auto;background-position:99.2% 0.6%"></div>
+  <div class="abs" style="left:1260px;top:530px;width:560px"><h3 class="am" style="font-size:46px">Left radial nerve palsy</h3><p style="margin-top:14px;font-size:38px">The wrist hangs in flexion. She can barely lift it.</p></div>
+  <p class="abs soft cr2" style="left:100px;top:846px;width:1720px">Video and photo: Lee HW et al., Preprints.org 2025, 202505.2359, CC BY 4.0 (photo cropped)</p>
+</section>
+
+<section class="slide" data-k="7" data-t="Finger drop can be missed">
   <h2>Finger drop can be missed</h2>
   <div class="abs hd fd" id="trapHand" style="left:0;top:230px;width:1000px;height:750px"></div>
   <svg class="abs" style="left:0;top:0" width="1920" height="1080"><g class="lead"><path id="ld1"/><path id="ld2"/></g></svg>
@@ -275,13 +291,13 @@ table.f1 thead th:nth-child(2) button,table.f2 thead th:nth-child(3) button,tabl
 </section>
 
 <!-- 7 SENSORY -->
-<section class="slide" data-t="Sensory loss">
+<section class="slide" data-k="8" data-t="Sensory loss">
   <h2>Sensory loss</h2>
   <div class="acc" id="sen" style="width:860px"></div>
 </section>
 
 <!-- 8 SEDDON -->
-<section class="slide" data-t="Seddon's classification">
+<section class="slide" data-k="9" data-t="Seddon's classification">
   <h2>Seddon’s classification</h2>
   <div class="tabs" id="sedTabs" style="left:100px;top:196px;width:1720px"><button data-g="1">Neurapraxia</button><button data-g="2">Axonotmesis</button><button data-g="5">Neurotmesis</button></div>
   <div class="abs ng" id="sedN" style="left:100px;top:326px;width:1720px;height:380px"></div>
@@ -289,7 +305,7 @@ table.f1 thead th:nth-child(2) button,table.f2 thead th:nth-child(3) button,tabl
 </section>
 
 <!-- 9 SEDDON TABLE -->
-<section class="slide" data-t="Seddon's types compared">
+<section class="slide" data-k="10" data-t="Seddon's types compared">
   <h2>Seddon’s types compared</h2>
   <table class="ft" style="left:100px;top:206px;width:1720px"><colgroup><col style="width:19%"><col><col><col></colgroup>
   <thead><tr><th></th><th><button>Neurapraxia</button></th><th><button>Axonotmesis</button></th><th><button>Neurotmesis</button></th></tr></thead>
@@ -304,7 +320,7 @@ table.f1 thead th:nth-child(2) button,table.f2 thead th:nth-child(3) button,tabl
 </section>
 
 <!-- 10 SUNDERLAND -->
-<section class="slide" data-t="Sunderland's classification">
+<section class="slide" data-k="11" data-t="Sunderland's classification">
   <h2>Sunderland’s classification</h2>
   <div class="tabs" id="sunTabs" style="left:100px;top:196px;width:1720px"><button data-g="1">Grade I</button><button data-g="2">Grade II</button><button data-g="3">Grade III</button><button data-g="4">Grade IV</button><button data-g="5">Grade V</button></div>
   <div class="abs ng" id="sunN" style="left:100px;top:345px;width:1140px;height:380px"></div>
@@ -313,13 +329,13 @@ table.f1 thead th:nth-child(2) button,table.f2 thead th:nth-child(3) button,tabl
 </section>
 
 <!-- 11 SUMMARY -->
-<section class="slide" data-t="Summary">
+<section class="slide" data-k="12" data-t="Summary">
   <h2>Summary</h2>
   <div class="abs" id="sum" style="left:100px;top:200px;width:1720px"></div>
-  <p class="abs soft" style="left:100px;top:838px;width:1720px;font-size:24px;line-height:1.4">References: Maheshwari J, Mhaskar VA. Essential Orthopaedics, 7th ed, chapter 10, pp. 63–66. Sunderland grades: Hand Clin 2013;29(3):317–330. Causes by level: AAPM&amp;R PM&amp;R KnowledgeNow, radial neuropathy.</p>
+  <p class="abs soft" style="left:100px;top:838px;width:1720px;font-size:24px;line-height:1.4">References: Maheshwari J, Mhaskar VA. Essential Orthopaedics, 7th ed, chapter 10, pp. 63–66. Sunderland grades: Hand Clin 2013;29(3):317–330. Causes by level: AAPM&amp;R PM&amp;R KnowledgeNow, radial neuropathy. Media credits are on their slides.</p>
 </section>
 
-<section class="slide" data-t="Thank you">
+<section class="slide" data-k="13" data-t="Thank you">
   <h2 class="abs" style="left:100px;top:360px;width:1000px;font-size:180px;line-height:1;font-weight:800;letter-spacing:-.03em">Thank you</h2>
   <p class="abs" style="left:106px;top:600px;font-size:46px;font-weight:600">Rehan</p>
   <p class="abs soft" style="left:106px;top:668px;font-size:38px">HSC22MB0094</p>
@@ -426,7 +442,7 @@ function setSun(g){all('#sunTabs button').forEach(function(b){b.className=+b.get
 
 
 $('sum').innerHTML=[['Site decides the features','Higher lesion, more loss',5],['Very high: axilla','Triceps lost too',3,'v'],['High: radial groove','Wrist drop, triceps spared',3,'h'],['Low: around the elbow','Finger drop, wrist still lifts',3,'l'],['Seddon and Sunderland','From conduction block to complete division',9]].map(function(r,i){return '<button data-go="'+r[2]+'" data-s="'+(r[3]||'')+'" style="animation-delay:'+(.1*i)+'s"><b>'+r[0]+'</b><span>'+r[1]+'</span><svg viewBox="0 0 34 34"><path d="M13 6l11 11-11 11"/></svg></button>'}).join('');
-$('sum').addEventListener('click',function(e){var b=e.target;while(b&&b!==this&&b.tagName!=='BUTTON')b=b.parentNode;if(!b||b===this)return;var q=b.getAttribute('data-s');if(q)setSite(q);go(+b.getAttribute('data-go'))});
+$('sum').addEventListener('click',function(e){var b=e.target;while(b&&b!==this&&b.tagName!=='BUTTON')b=b.parentNode;if(!b||b===this)return;var q=b.getAttribute('data-s');if(q)setSite(q);go(at(+b.getAttribute('data-go')))});
 
 /* === ARM: zoom, travelling signal, tap lists === */
 var ready=0,A='M128 128C170 150 200 180 222 214',B=A+'C244 262 268 308 300 352',C=B+'C326 386 350 412 358 448',E=C+'C368 500 372 548 362 590',G=E+'C364 612 360 630 346 646',P=G+'C326 668 314 700 312 750C310 810 306 860 302 916';
@@ -454,19 +470,25 @@ function setCf(c){all('#cfTabs button').forEach(function(b){b.className=+b.getAt
  $('cfP').innerHTML=CF[c].map(function(t){return '<p>'+t+'</p>'}).join('');$('cf0').className='vis'+(c===0?' on':'');
  if(n!==4)return;if(c===1){all('#arm .patch').forEach(function(p,k){p.classList[k===2?'add':'remove']('sel')});$('arm').className='show sens one';zoom(340,1030,1.9,1440,600)}else{$('arm').className=c===2?'show':'';zoom();pulse(c===2?R.all:'')}}
 
+$('vid').addEventListener('click',function(){if(this.controls)return;this.paused?this.play():this.pause()});
 all('table.ft').forEach(function(t){t.addEventListener('click',function(e){var c=e.target;while(c&&c!==t&&c.tagName!=='TD'&&c.tagName!=='TH')c=c.parentNode;if(!c||c===t)return;var i=c.cellIndex;t.className='ft'+(i&&t.className.indexOf('f'+i)<0?' f'+i:'')})});
 
 /* === DECK === */
-var sl=all('.slide'),n=0,armOn={0:'show hero',1:'show',2:'show',3:'show sites',8:'show sens',13:'show hero'};
-function go(i){n=Math.max(0,Math.min(sl.length-1,i));
- sl.forEach(function(s,k){s.classList[k===n?'add':'remove']('active')});
+var sl=all('.slide'),n=0,pos=0,armOn={0:'show hero',1:'show',2:'show',3:'show sites',8:'show sens',13:'show hero'};
+function at(k){for(var i=0;i<sl.length;i++)if(+sl[i].getAttribute('data-k')===k)return i;return 0}
+function media(){all('.slide [data-src]').forEach(function(m){var here=m.parentNode===sl[pos],soon=m.parentNode===sl[pos+1]||here,v=m.tagName==='VIDEO';
+ if(soon&&!m.getAttribute('src')){m.src=m.getAttribute('data-src');if(v){m.muted=true;m.preload='auto';m.load()}}
+ if(v){if(here){var p=m.play();if(p&&p.catch)p.catch(function(){m.controls=true})}else if(!m.paused)m.pause()}});
+ $('pho').style.backgroundImage='url(https://www.preprints.org/frontend/picture/ms_xml/manuscript/85ce6f175179f1c9e6048ccbb838fd95/preprints-161553-g001.png)'}
+function go(i){pos=Math.max(0,Math.min(sl.length-1,i));n=+sl[pos].getAttribute('data-k');
+ sl.forEach(function(s,k){s.classList[k===pos?'add':'remove']('active')});
  $('arm').className=armOn[n]||'';zoom();nerve(n===3?S[site].dead:'');pulse(n===3?R[site]:n===0||n===13?R.all:'');
  all('#arm .nv').forEach(function(p){p.classList.remove('pick')});
  if(n===1)setLv(0);if(n===2)setWhy(0);if(n===4)setCf(0);if(n===8)setSen(2);if(n===9)setSed(1);if(n===11)setSun(1);
- $('cnt').textContent=(n+1)+' / '+sl.length;
- $('prev').style.opacity=n?1:.35;$('next').style.opacity=n<sl.length-1?1:.35;
- all('#menu div button').forEach(function(b,k){b.className=k===n?'on':''});$('menu').className='';
- try{history.replaceState(null,'','#slide-'+(n+1))}catch(e){}}
+ $('cnt').textContent=(pos+1)+' / '+sl.length;
+ $('prev').style.opacity=pos?1:.35;$('next').style.opacity=pos<sl.length-1?1:.35;
+ all('#menu div button').forEach(function(b,k){b.className=k===pos?'on':''});$('menu').className='';
+ media();try{history.replaceState(null,'','#slide-'+(pos+1))}catch(e){}}
 $('menu').querySelector('div').innerHTML=sl.map(function(s,i){return '<button data-i="'+i+'">'+s.getAttribute('data-t')+'</button>'}).join('');
 function tabs(id,at,fn){$(id).addEventListener('click',function(e){var b=e.target;while(b&&b.tagName!=='BUTTON'&&b!==this)b=b.parentNode;if(b&&b.tagName==='BUTTON')fn(b.getAttribute(at))})}
 tabs('cfTabs','data-c',function(c){setCf(+c)});
@@ -474,13 +496,13 @@ tabs('siteTabs','data-s',setSite);tabs('defTabs','data-d',setDef);
 tabs('sedTabs','data-g',function(g){setSed(+g)});tabs('sunTabs','data-g',function(g){setSun(+g)});
 all('#arm .hot').forEach(function(h){h.addEventListener('click',function(){setSite(h.getAttribute('data-s'))})});
 $('menu').addEventListener('click',function(e){var i=e.target.getAttribute('data-i');if(i!==null)go(+i);else if(e.target.id==='close')$('menu').className=''});
-$('prev').onclick=function(){go(n-1)};$('next').onclick=function(){go(n+1)};$('cnt').onclick=function(){$('menu').className='open'};
+$('prev').onclick=function(){go(pos-1)};$('next').onclick=function(){go(pos+1)};$('cnt').onclick=function(){$('menu').className='open'};
 $('full').onclick=function(){var d=document,r=d.documentElement,p;try{if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{p=(r.requestFullscreen||r.webkitRequestFullscreen).call(r);if(p&&p.catch)p.catch(function(){})}}catch(e){}};
 document.addEventListener('keydown',function(e){var k=e.key,b=document.activeElement&&document.activeElement.tagName==='BUTTON';
- if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!b)){e.preventDefault();go(n+1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(n-1)}else if(k==='Escape')$('menu').className=''});
+ if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!b)){e.preventDefault();go(pos+1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(pos-1)}else if(k==='Escape')$('menu').className=''});
 var x0=null,y0;
 document.addEventListener('touchstart',function(e){if(e.touches.length>1){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
-document.addEventListener('touchend',function(e){if(x0===null||$('menu').className)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(n+(dx<0?1:-1))},{passive:true});
+document.addEventListener('touchend',function(e){if(x0===null||$('menu').className)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(pos+(dx<0?1:-1))},{passive:true});
 function fit(){var w=innerWidth,h=innerHeight,s=Math.min(w/1920,h/1080);$('stage').style.transform='translate('+(w-1920*s)/2+'px,'+(h-1080*s)/2+'px) scale('+s+')'}
 addEventListener('resize',fit);fit();
 setSite('h');setDef('wd');setSed(1);setSun(1);
